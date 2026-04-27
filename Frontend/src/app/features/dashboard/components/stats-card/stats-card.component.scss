@@ -1,0 +1,60 @@
+// src/app/features/dashboard/components/stats-card/stats-card.component.scss
+@use 'src/app/theme/variables' as *;
+@use 'src/app/theme/mixins' as *;
+
+.stats-card {
+  @include glass-card-interactive;
+  padding: $spacing-5;
+  display: flex;
+  align-items: center;
+  gap: $spacing-4;
+}
+
+.icon-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-xl;
+  background: rgba(255, 255, 255, 0.1);
+  color: $accent;
+  
+  &.primary { color: $primary; }
+  &.success { color: $success; }
+  &.warning { color: $warning; }
+  &.danger { color: $danger; }
+}
+
+.content {
+  flex: 1;
+
+  h3 {
+    font-size: $font-size-sm;
+    color: $text-secondary;
+    margin: 0 0 4px 0;
+    font-weight: 500;
+  }
+
+  .value {
+    font-size: $font-size-2xl;
+    font-weight: 700;
+    color: $text-primary;
+    margin: 0;
+  }
+}
+
+.trend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: $font-size-sm;
+  font-weight: 500;
+
+  &.up { color: $success; }
+  &.down { color: $danger; }
+  &.neutral { color: $text-secondary; }
+
+  i { font-size: 12px; }
+}

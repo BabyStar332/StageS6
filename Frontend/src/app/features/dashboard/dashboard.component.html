@@ -1,0 +1,88 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1>Tableau de bord</h1>
+    <button class="refresh-btn" (click)="refresh()" [disabled]="isLoading">
+      🔄 Rafraîchir
+    </button>
+  </div>
+
+  <div class="loading-overlay" *ngIf="isLoading">
+    <div class="spinner"></div>
+  </div>
+
+  <div class="stats-grid" *ngIf="!isLoading && stats">
+    <app-stats-card
+      title="Appareils"
+      [value]="stats.totalDevices"
+      [subValue]="stats.activeDevices + ' actifs'"
+      icon="📱"
+      color="blue"
+    ></app-stats-card>
+
+    <app-stats-card
+      title="Batterie moyenne"
+      [value]="stats.averageBattery + '%'"
+      [subValue]="stats.lowBatteryDevices + ' batterie faible'"
+      icon="🔋"
+      color="green"
+    ></app-stats-card>
+
+    <app-stats-card
+      title="Utilisateurs"
+      [value]="stats.totalUsers"
+      [subValue]="stats.usersWithNni + ' avec NNI'"
+      icon="👥"
+      color="purple"
+    ></app-stats-card>
+
+    <app-stats-card
+      title="Notifications"
+      [value]="stats.unreadNotifications"
+      [subValue]="stats.urgentAlerts + ' urgentes'"
+      icon="🔔"
+      color="red"
+    ></app-stats-card>
+
+    <app-stats-card
+      title="Zones géofence"
+      [value]="stats.totalZones"
+      [subValue]="stats.activeZones + ' actives'"
+      icon="📍"
+      color="orange"
+    ></app-stats-card>
+
+    <app-stats-card
+      title="Localisations"
+      [value]="stats.totalLocations"
+      [subValue]="stats.recentLocations + ' récentes'"
+      icon="🗺️"
+      color="blue"
+    ></app-stats-card>
+  </div>
+
+  <div class="charts-row" *ngIf="!isLoading && stats">
+    <div class="chart-card">
+      <h3>Appareils récents</h3>
+      <app-recent-devices></app-recent-devices>
+    </div>
+    <div class="chart-card">
+      <h3>Localisations récentes</h3>
+      <app-recent-locations></app-recent-locations>
+    </div>
+  </div>
+
+  <div class="bottom-row" *ngIf="!isLoading && stats">
+    <div class="notifications-card">
+      <h3>Notifications</h3>
+      <app-notifications-panel></app-notifications-panel>
+    </div>
+    <div class="battery-card">
+      <h3>État des batteries</h3>
+      <app-battery-status></app-battery-status>
+    </div>
+  </div>
+
+  <div class="map-section" *ngIf="!isLoading && stats">
+    <app-location-map></app-location-map>
+  </div>
+</div>

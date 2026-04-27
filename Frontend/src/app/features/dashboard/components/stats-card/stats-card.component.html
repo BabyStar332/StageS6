@@ -1,0 +1,15 @@
+<div class="stats-card" [class]="color">
+  <div class="stats-header">
+    <span class="stats-icon">{{ icon }}</span>
+    <span class="stats-title">{{ title }}</span>
+  </div>
+  <div class="stats-value">{{ value }}</div>
+  <div class="stats-footer">
+    <span class="stats-sub">{{ subValue }}</span>
+    <span class="stats-trend" *ngIf="trend !== undefined" [class.positive]="trend > 0" [class.negative]="trend < 0">
+      <i *ngIf="trend > 0">▲</i>
+      <i *ngIf="trend < 0">▼</i>
+      {{ trend > 0 ? '+' : '' }}{{ trend }}%
+    </span>
+  </div>
+</div>

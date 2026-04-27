@@ -1,0 +1,112 @@
+// src/app/theme/_mixins.scss
+@use 'variables' as *;
+
+// ==========================================
+// MIXINS
+// ==========================================
+
+// Base Glass Effect
+@mixin glass-panel($bg: $glass-bg-light, $border: $glass-border, $blur: $blur-lg, $radius: $radius-lg) {
+  background: $bg;
+  backdrop-filter: $blur;
+  -webkit-backdrop-filter: $blur;
+  border: $border;
+  border-radius: $radius;
+  box-shadow: $shadow-glass;
+}
+
+@mixin text-gradient {
+  background: linear-gradient(135deg, #ffffff 0%, #e0e8f0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+// Interactive Glass Card
+@mixin glass-card-interactive {
+  @include glass-panel;
+  transition: all $transition-normal;
+  
+  &:hover {
+    transform: translateY(-4px);
+    background: $glass-bg-medium;
+    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+}
+
+// Glass Button
+@mixin glass-button($variant: 'primary') {
+  @include glass-panel($bg: rgba(255, 255, 255, 0.15), $radius: $radius-md);
+  color: $text-primary;
+  font-weight: 600;
+  padding: $spacing-2 $spacing-4;
+  cursor: pointer;
+  transition: all $transition-fast;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-2;
+  outline: none;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+// Glass Input
+@mixin glass-input {
+  background: rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: $radius-md;
+  color: $text-primary;
+  padding: $spacing-2 $spacing-3;
+  width: 100%;
+  transition: all $transition-fast;
+  backdrop-filter: blur(4px);
+
+  &::placeholder {
+    color: $text-muted;
+  }
+
+  &:focus {
+    outline: none;
+    background: rgba(0, 0, 0, 0.2);
+    border-color: $accent;
+    box-shadow: 0 0 0 2px rgba(74, 158, 255, 0.3);
+  }
+}
+
+// Scrollbar styling for glass theme
+@mixin custom-scrollbar {
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: $radius-sm;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: $radius-sm;
+    
+    &:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+  }
+}

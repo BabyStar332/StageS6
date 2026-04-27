@@ -1,0 +1,111 @@
+<div class="user-detail-container" *ngIf="!isLoading && user">
+  <div class="detail-header">
+    <button class="back-btn" (click)="goBack()">
+      ← Retour
+    </button>
+    <div class="action-buttons">
+      <button class="reset-pwd-btn" (click)="toggleResetPassword()">
+        🔑 Réinitialiser mot de passe
+      </button>
+      <button class="edit-btn" (click)="edit()">✏️ Modifier</button>
+      <button class="delete-btn" (click)="deleteUser()">🗑️ Supprimer</button>
+    </div>
+  </div>
+
+  <!-- Reset Password Modal -->
+  <div class="modal-overlay" *ngIf="showResetPassword">
+    <div class="modal-container">
+      <h3>Réinitialisation du mot de passe</h3>
+      <div class="form-group">
+        <label>Nouveau mot de passe</label>
+        <input type="password" [(ngModel)]="newPassword" placeholder="Entrez le nouveau mot de passe" class="password-input">
+        <small>Minimum 6 caractères</small>
+      </div>
+      <div class="form-group">
+        <label>
+          <input type="checkbox" [(ngModel)]="isTemporary">
+          Mot de passe temporaire (l'utilisateur devra le changer à la prochaine connexion)
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" (click)="toggleResetPassword()">Annuler</button>
+        <button class="btn-confirm" (click)="resetPassword()">Réinitialiser</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-card">
+    <div class="user-header">
+      <div class="user-avatar">
+        <!-- CORRECTION: Enlever les ?. inutiles -->
+        <div class="avatar-initials">{{ (user.firstName.charAt(0) || '') + (user.lastName.charAt(0) || '') }}</div>
+      </div>
+      <div class="user-info">
+        <h1>{{ user.firstName }} {{ user.lastName }}</h1>
+        <p class="user-username">&#64;{{ user.username }}</p>
+        <p class="user-email">{{ user.email }}</p>
+      </div>
+      <div class="user-status">
+        <span class="status-badge" [class.enabled]="user.enabled" [class.disabled]="!user.enabled">
+          {{ user.enabled ? 'Actif' : 'Inactif' }}
+        </span>
+      </div>
+    </div>
+
+    <div class="user-details">
+      <div class="details-section">
+        <h3>Informations personnelles</h3>
+        <div class="details-grid">
+          <div class="detail-item">
+            <span class="detail-label">ID:</span>
+            <span class="detail-value">{{ user.id | slice:0:8 }}...</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Prénom:</span>
+            <span class="detail-value">{{ user.firstName || '-' }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Nom:</span>
+            <span class="detail-value">{{ user.lastName || '-' }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Email:</span>
+            <span class="detail-value">{{ user.email }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Nom d'utilisateur:</span>
+            <span class="detail-value">{{ user.username }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Date de création:</span>
+            <span class="detail-value">{{ formatDate(user.createdTimestamp) }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="details-section">
+        <h3>NNI (Numéro National d'Identification)</h3>
+        <div class="nni-info">
+          <span class="nni-value">{{ user.nni || 'Non renseigné' }}</span>
+          <span class="nni-status" [class.has-nni]="user.nni" [class.no-nni]="!user.nni">
+            {{ user.nni ? '✓ NNI associé' : '✗ Aucun NNI' }}
+          </span>
+        </div>
+      </div>
+
+      <div class="details-section">
+        <h3>Rôles</h3>
+        <div class="roles-list">
+          <span *ngFor="let role of user.roles" class="role-badge" [class]="getRoleBadgeClass(role)">
+            {{ role }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="loading-state" *ngIf="isLoading">
+  <div class="spinner"></div>
+  <p>Chargement...</p>
+</div>

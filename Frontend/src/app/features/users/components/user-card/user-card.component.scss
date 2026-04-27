@@ -1,0 +1,85 @@
+// src/app/features/users/components/user-card/user-card.component.scss
+@use 'src/app/theme/variables' as *;
+@use 'src/app/theme/mixins' as *;
+
+.user-card {
+  @include glass-card-interactive;
+  padding: $spacing-4;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+}
+
+.user-header {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  
+  .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: $radius-full;
+    background: linear-gradient(135deg, $primary 0%, $secondary 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: $font-size-lg;
+    font-weight: 600;
+    box-shadow: $shadow-sm;
+  }
+  
+  .info {
+    flex: 1;
+    
+    h3 {
+      margin: 0 0 4px 0;
+      font-size: $font-size-base;
+      color: $text-primary;
+    }
+    
+    p {
+      margin: 0;
+      font-size: $font-size-sm;
+      color: $text-secondary;
+    }
+  }
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  
+  .detail-item {
+    display: flex;
+    align-items: center;
+    gap: $spacing-2;
+    
+    i {
+      color: $accent;
+      width: 16px;
+      text-align: center;
+    }
+  }
+}
+
+.user-actions {
+  display: flex;
+  gap: $spacing-2;
+  margin-top: auto;
+  border-top: $glass-border-light;
+  padding-top: $spacing-3;
+  
+  button {
+    @include glass-button;
+    flex: 1;
+    padding: $spacing-2;
+    font-size: $font-size-sm;
+    
+    &.edit { color: $info; }
+    &.delete { color: $danger; }
+  }
+}

@@ -1,0 +1,32 @@
+<div class="notification-filters">
+  <div class="filter-row">
+    <div class="filter-group">
+      <input
+        type="text"
+        [value]="searchTerm"
+        (input)="onSearch($event)"
+        placeholder="Rechercher..."
+        class="filter-input"
+      >
+    </div>
+    
+    <div class="filter-group">
+      <select [value]="selectedType || ''" (change)="onTypeChange($event)" class="filter-select">
+        <option value="">Tous les types</option>
+        <option *ngFor="let type of notificationTypes" [value]="type.value">
+          {{ type.icon }} {{ type.label }}
+        </option>
+      </select>
+    </div>
+    
+    <div class="filter-group">
+      <select [value]="selectedReadStatus" (change)="onReadStatusChange($event)" class="filter-select">
+        <option value="all">Tous</option>
+        <option value="unread">Non lus</option>
+        <option value="read">Lus</option>
+      </select>
+    </div>
+    
+    <button class="reset-btn" (click)="onReset()">Réinitialiser</button>
+  </div>
+</div>

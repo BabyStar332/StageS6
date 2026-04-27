@@ -1,0 +1,49 @@
+<div class="notification-list-container">
+  <div class="header">
+    <h1>Notifications</h1>
+    <button class="btn-read-all" (click)="markAllAsRead()">
+      ✓ Tout marquer comme lu
+    </button>
+  </div>
+
+  <app-notification-filters
+    [searchTerm]="searchTerm"
+    [selectedType]="selectedType"
+    [selectedReadStatus]="selectedReadStatus"
+    [notificationTypes]="notificationTypes"
+    [devices]="devices"
+    (searchChange)="onSearch($event)"
+    (typeChange)="onTypeChange($event)"
+    (readStatusChange)="onReadStatusChange($event)"
+    (reset)="resetFilters()"
+  ></app-notification-filters>
+
+  <div class="loading-spinner" *ngIf="isLoading">
+    <div class="spinner"></div>
+  </div>
+
+  <div class="notifications-list" *ngIf="!isLoading && filteredNotifications.length > 0">
+    <app-notification-card
+      *ngFor="let notification of filteredNotifications | paginate: { itemsPerPage: pageSize, currentPage: currentPage, totalItems: totalItems }"
+      [notification]="notification"
+      [deviceNames]="getDeviceNames(notification.deviceIds)"
+      [typeIcon]="getTypeIcon(notification.type)"
+      [typeClass]="getTypeClass(notification.type)"
+      (view)="viewNotification($event)"
+    ></app-notification-card>
+  </div>
+
+  <div class="empty-state" *ngIf="!isLoading && filteredNotifications.length === 0">
+    <div class="empty-icon">🔔</div>
+    <p>Aucune notification trouvée</p>
+    <button class="btn-secondary" (click)="resetFilters()">Réinitialiser les filtres</button>
+  </div>
+
+  <div class="pagination-container" *ngIf="totalItems > pageSize">
+    <pagination-controls
+      (pageChange)="onPageChange($event)"
+      previousLabel="Précédent"
+      nextLabel="Suivant"
+    ></pagination-controls>
+  </div>
+</div>

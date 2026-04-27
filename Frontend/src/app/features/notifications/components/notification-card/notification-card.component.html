@@ -1,0 +1,13 @@
+<div class="notification-card" [class]="typeClass" [class.read]="notification.read" (click)="onView()">
+  <div class="card-icon">{{ typeIcon }}</div>
+  <div class="card-content">
+    <div class="card-message">{{ notification.message }}</div>
+    <div class="card-details">
+      <span class="detail">{{ deviceNames }}</span>
+      <span class="detail-time">{{ formatDate(notification.createdAt) }}</span>
+    </div>
+  </div>
+  <div class="card-status">
+    <div class="unread-dot" *ngIf="!notification.read"></div>
+  </div>
+</div>

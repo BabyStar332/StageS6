@@ -1,0 +1,20 @@
+<aside class="sidebar" [class.collapsed]="isCollapsed">
+  <div class="sidebar-header">
+    <button class="toggle-btn" (click)="toggleSidebar()">
+      <i class="icon-chevron" [class.rotated]="isCollapsed"></i>
+    </button>
+  </div>
+  
+  <nav class="sidebar-nav">
+    <ul>
+      <ng-container *ngFor="let item of menuItems">
+        <li *ngIf="hasAccess(item)">
+          <a [routerLink]="item.path" routerLinkActive="active">
+            <span class="icon">{{ item.icon }}</span>
+            <span class="label" *ngIf="!isCollapsed">{{ item.label }}</span>
+          </a>
+        </li>
+      </ng-container>
+    </ul>
+  </nav>
+</aside>

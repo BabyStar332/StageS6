@@ -1,0 +1,84 @@
+<div class="device-form-container">
+  <div class="form-header">
+    <h1>{{ isEditMode ? 'Modifier l\'appareil' : 'Nouvel appareil' }}</h1>
+  </div>
+
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Chargement...</p>
+  </div>
+
+  <form [formGroup]="deviceForm" (ngSubmit)="onSubmit()" *ngIf="!isLoading">
+    <div class="form-card">
+      <div class="form-group">
+        <label for="name">Nom de l'appareil *</label>
+        <input
+          type="text"
+          id="name"
+          formControlName="name"
+          placeholder="Ex: iPhone de Jean"
+          [class.is-invalid]="deviceForm.get('name')?.touched && deviceForm.get('name')?.invalid"
+        >
+        <small class="error" *ngIf="getControlError('name')">{{ getControlError('name') }}</small>
+      </div>
+
+      <div class="form-group">
+        <label for="phoneReference">Référence téléphone *</label>
+        <input
+          type="text"
+          id="phoneReference"
+          formControlName="phoneReference"
+          placeholder="Ex: PHONE_001"
+          [class.is-invalid]="deviceForm.get('phoneReference')?.touched && deviceForm.get('phoneReference')?.invalid"
+        >
+        <small class="hint">Utilisez des lettres majuscules, chiffres, tirets ou underscores</small>
+        <small class="error" *ngIf="getControlError('phoneReference')">{{ getControlError('phoneReference') }}</small>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="deviceModel">Modèle</label>
+          <input
+            type="text"
+            id="deviceModel"
+            formControlName="deviceModel"
+            placeholder="Ex: iPhone 14 Pro"
+            [class.is-invalid]="deviceForm.get('deviceModel')?.touched && deviceForm.get('deviceModel')?.invalid"
+          >
+          <small class="error" *ngIf="getControlError('deviceModel')">{{ getControlError('deviceModel') }}</small>
+        </div>
+
+        <div class="form-group">
+          <label for="osVersion">Version OS</label>
+          <input
+            type="text"
+            id="osVersion"
+            formControlName="osVersion"
+            placeholder="Ex: iOS 17.2"
+            [class.is-invalid]="deviceForm.get('osVersion')?.touched && deviceForm.get('osVersion')?.invalid"
+          >
+          <small class="error" *ngIf="getControlError('osVersion')">{{ getControlError('osVersion') }}</small>
+        </div>
+
+        <div class="form-group">
+          <label for="appVersion">Version App</label>
+          <input
+            type="text"
+            id="appVersion"
+            formControlName="appVersion"
+            placeholder="Ex: 1.0.0"
+            [class.is-invalid]="deviceForm.get('appVersion')?.touched && deviceForm.get('appVersion')?.invalid"
+          >
+          <small class="error" *ngIf="getControlError('appVersion')">{{ getControlError('appVersion') }}</small>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" (click)="cancel()">Annuler</button>
+        <button type="submit" class="btn-submit" [disabled]="deviceForm.invalid">
+          {{ isEditMode ? 'Mettre à jour' : 'Créer' }}
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,58 @@
+<div class="notification-detail-container" *ngIf="!isLoading && notification">
+  <div class="detail-header">
+    <button class="back-btn" (click)="goBack()">
+      ← Retour
+    </button>
+    <div class="header-actions">
+      <button class="mark-btn" *ngIf="notification.read" (click)="markAsUnread()">
+        📩 Marquer comme non lu
+      </button>
+    </div>
+  </div>
+
+  <div class="detail-card" [class]="getTypeInfo()?.class">
+    <div class="notification-header">
+      <div class="notification-icon">{{ getTypeInfo()?.icon }}</div>
+      <div class="notification-info">
+        <div class="notification-type">{{ getTypeInfo()?.label }}</div>
+        <div class="notification-status">
+          <span class="status-badge" [class.read]="notification.read" [class.unread]="!notification.read">
+            {{ notification.read ? 'Lu' : 'Non lu' }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="notification-body">
+      <h2>{{ notification.message }}</h2>
+    </div>
+
+    <div class="notification-meta">
+      <div class="meta-item">
+        <span class="meta-label">ID:</span>
+        <span class="meta-value">{{ notification.id }}</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Type:</span>
+        <span class="meta-value">{{ getTypeInfo()?.label }} ({{ notification.type }})</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Date de création:</span>
+        <span class="meta-value">{{ formatDate(notification.createdAt) }}</span>
+      </div>
+      <div class="meta-item" *ngIf="notification.updatedAt !== notification.createdAt">
+        <span class="meta-label">Dernière modification:</span>
+        <span class="meta-value">{{ formatDate(notification.updatedAt) }}</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Appareils concernés:</span>
+        <span class="meta-value">{{ getDeviceNames(notification.deviceIds) }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="loading-state" *ngIf="isLoading">
+  <div class="spinner"></div>
+  <p>Chargement...</p>
+</div>

@@ -1,0 +1,48 @@
+<div class="user-list-container">
+  <div class="header">
+    <h1>Utilisateurs</h1>
+    <button class="btn-primary" (click)="createUser()">
+      + Nouvel utilisateur
+    </button>
+  </div>
+
+  <app-user-filters
+    [searchTerm]="searchTerm"
+    [selectedRole]="selectedRole"
+    [filterByNni]="filterByNni"
+    [availableRoles]="availableRoles"
+    (searchChange)="onSearch($event)"
+    (roleChange)="onRoleChange($event)"
+    (nniFilterChange)="onNniFilterChange($event)"
+    (reset)="resetFilters()"
+  ></app-user-filters>
+
+  <div class="loading-spinner" *ngIf="isLoading">
+    <div class="spinner"></div>
+  </div>
+
+  <div class="users-grid" *ngIf="!isLoading && filteredUsers.length > 0">
+    <app-user-card
+      *ngFor="let user of filteredUsers | paginate: { itemsPerPage: pageSize, currentPage: currentPage, totalItems: totalItems }"
+      [user]="user"
+      [initials]="getInitials(user)"
+      (view)="viewUser($event)"
+      (edit)="editUser($event)"
+      (delete)="deleteUser($event)"
+    ></app-user-card>
+  </div>
+
+  <div class="empty-state" *ngIf="!isLoading && filteredUsers.length === 0">
+    <div class="empty-icon">👥</div>
+    <p>Aucun utilisateur trouvé</p>
+    <button class="btn-secondary" (click)="resetFilters()">Réinitialiser les filtres</button>
+  </div>
+
+  <div class="pagination-container" *ngIf="totalItems > pageSize">
+    <pagination-controls
+      (pageChange)="onPageChange($event)"
+      previousLabel="Précédent"
+      nextLabel="Suivant"
+    ></pagination-controls>
+  </div>
+</div>

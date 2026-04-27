@@ -1,0 +1,63 @@
+<div class="location-track-container">
+  <div class="track-header">
+    <button class="back-btn" (click)="goBack()">
+      ← Retour
+    </button>
+    <h1>Suivi de trajectoire</h1>
+    <div class="device-info" *ngIf="device">
+      <span class="device-icon">📱</span>
+      <span>{{ device.name }}</span>
+    </div>
+  </div>
+
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Chargement des données...</p>
+  </div>
+
+  <div class="track-content" *ngIf="!isLoading && locations.length > 0">
+    <div class="stats-cards">
+      <div class="stat-card">
+        <div class="stat-icon">📍</div>
+        <div class="stat-info">
+          <div class="stat-value">{{ locations.length }}</div>
+          <div class="stat-label">Points</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📏</div>
+        <div class="stat-info">
+          <div class="stat-value">{{ formatDistance(totalDistance) }}</div>
+          <div class="stat-label">Distance totale</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🏎️</div>
+        <div class="stat-info">
+          <div class="stat-value">{{ averageSpeed.toFixed(1) }} km/h</div>
+          <div class="stat-label">Vitesse moyenne</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⏱️</div>
+        <div class="stat-info">
+          <div class="stat-value">{{ formatDuration(duration) }}</div>
+          <div class="stat-label">Durée</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-container">
+      <div id="track-map" class="map"></div>
+    </div>
+
+    <div class="chart-container">
+      <canvas id="speedChart"></canvas>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!isLoading && locations.length === 0">
+    <div class="empty-icon">📍</div>
+    <p>Aucune localisation trouvée pour cet appareil</p>
+  </div>
+</div>

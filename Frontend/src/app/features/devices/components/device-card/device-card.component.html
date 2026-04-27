@@ -1,0 +1,36 @@
+<div class="device-card" (click)="onView()">
+  <div class="card-header">
+    <div class="device-icon">{{ device.online ? '📱' : '📴' }}</div>
+    <div class="status-badge" [class.online]="device.online" [class.offline]="!device.online">
+      {{ getStatusIcon(device.online) }} {{ getStatusText(device.online) }}
+    </div>
+  </div>
+
+  <div class="card-body">
+    <h3 class="device-name">{{ device.name }}</h3>
+    <p class="device-phone">{{ device.phoneReference }}</p>
+    
+    <div class="device-stats">
+      <div class="stat">
+        <span class="stat-icon">{{ getBatteryIcon(device.batteryLevel) }}</span>
+        <span class="stat-value" [style.color]="getBatteryColor(device.batteryLevel)">{{ device.batteryLevel }}%</span>
+      </div>
+      <div class="stat">
+        <span class="stat-icon">{{ getGpsSignalIcon(device.gpsSignal) }}</span>
+        <span class="stat-value">{{ device.gpsSignal }}</span>
+      </div>
+    </div>
+
+    <div class="battery-bar">
+      <div class="battery-fill" [style.width.%]="device.batteryLevel" [style.background]="getBatteryColor(device.batteryLevel)"></div>
+    </div>
+  </div>
+
+  <div class="card-footer">
+    <span class="last-connection">🕐 {{ device.lastConnection | date:'dd/MM/yyyy HH:mm' }}</span>
+    <div class="card-actions">
+      <button class="action-btn edit" (click)="onEdit($event)" title="Modifier">✏️</button>
+      <button class="action-btn delete" (click)="onDelete($event)" title="Supprimer">🗑️</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+<div class="recent-devices">
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="spinner"></div>
+  </div>
+
+  <div class="empty-state" *ngIf="!isLoading && devices.length === 0">
+    <p>Aucun appareil trouvé</p>
+  </div>
+
+  <div class="devices-list" *ngIf="!isLoading && devices.length > 0">
+    <div class="device-item" *ngFor="let device of devices" (click)="viewDevice(device.id)">
+      <div class="device-icon">{{ getStatusIcon(device.online) }}</div>
+      <div class="device-info">
+        <div class="device-name">{{ device.name }}</div>
+        <div class="device-phone">{{ device.phoneReference }}</div>
+      </div>
+      <div class="device-battery">
+        <div class="battery-bar">
+          <div class="battery-fill" [style.width.%]="device.batteryLevel" [style.background]="getBatteryColor(device.batteryLevel)"></div>
+        </div>
+        <span class="battery-value">{{ device.batteryLevel }}%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="view-all" *ngIf="!isLoading && devices.length > 0">
+    <a routerLink="/devices">Voir tous les appareils →</a>
+  </div>
+</div>

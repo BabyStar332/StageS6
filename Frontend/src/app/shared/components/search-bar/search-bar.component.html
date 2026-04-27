@@ -1,0 +1,13 @@
+<div class="search-bar">
+  <i class="search-icon">🔍</i>
+  <input
+    type="text"
+    [formControl]="searchControl"
+    [placeholder]="placeholder"
+    (input)="onSearch()"
+    class="search-input"
+  />
+  <button class="clear-btn" *ngIf="searchControl.value" (click)="clear()">
+    ✕
+  </button>
+</div>

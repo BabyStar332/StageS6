@@ -1,0 +1,44 @@
+<div class="location-map-container">
+  <div class="map-header">
+    <button class="back-btn" (click)="goBack()">
+      ← Retour
+    </button>
+    <h1>Carte des localisations</h1>
+    <div class="map-controls">
+      <!-- CORRECTION: Utiliser $any pour éviter l'erreur de type ou créer une méthode -->
+      <select (change)="onDeviceChange($any($event.target).value)" class="device-select">
+        <option [value]="null">Tous les appareils</option>
+        <option *ngFor="let device of getDevicesList()" [value]="device.id" [selected]="device.id === selectedDeviceId">
+          {{ device.name }}
+        </option>
+      </select>
+      <button class="trajectory-btn" [class.active]="showTrajectory" (click)="toggleTrajectory()">
+        🛤️ Trajectoire
+      </button>
+      <button class="refresh-btn" (click)="refreshMap()" [disabled]="isLoading">
+        🔄
+      </button>
+    </div>
+  </div>
+
+  <div class="loading-overlay" *ngIf="isLoading">
+    <div class="spinner"></div>
+  </div>
+
+  <div id="locations-map" class="map-container"></div>
+
+  <div class="map-info" *ngIf="!isLoading">
+    <div class="info-item">
+      <span class="info-label">📍 Points affichés:</span>
+      <span class="info-value">{{ locations.length }}</span>
+    </div>
+    <div class="info-item" *ngIf="selectedDeviceId">
+      <span class="info-label">📱 Appareil:</span>
+      <span class="info-value">{{ devices.get(selectedDeviceId)?.name }}</span>
+    </div>
+    <div class="info-item">
+      <span class="info-label">🕐 Période:</span>
+      <span class="info-value">7 derniers jours</span>
+    </div>
+  </div>
+</div>

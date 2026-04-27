@@ -1,0 +1,28 @@
+<div class="zone-map-container">
+  <div class="map-header">
+    <button class="back-btn" (click)="goBack()">
+      ← Retour
+    </button>
+    <h1>Carte des zones géofence</h1>
+    <button class="refresh-btn" (click)="refreshMap()" [disabled]="isLoading">
+      🔄 Rafraîchir
+    </button>
+  </div>
+
+  <div class="loading-overlay" *ngIf="isLoading">
+    <div class="spinner"></div>
+  </div>
+
+  <div id="zones-map" class="map-container"></div>
+
+  <div class="map-legend">
+    <div class="legend-item">
+      <div class="legend-color" style="background: #667eea;"></div>
+      <span>Zone géofence</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-marker">📍</div>
+      <span>Centre de la zone</span>
+    </div>
+  </div>
+</div>

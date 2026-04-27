@@ -1,0 +1,31 @@
+<div class="zone-card" (click)="onView()">
+  <div class="card-header">
+    <div class="zone-icon">📍</div>
+    <div class="zone-name">{{ zone.name }}</div>
+    <div class="card-actions">
+      <button class="action-btn edit" (click)="onEdit($event)" title="Modifier">✏️</button>
+      <button class="action-btn delete" (click)="onDelete($event)" title="Supprimer">🗑️</button>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <div class="zone-info">
+      <div class="info-row">
+        <span class="info-label">📍 Coordonnées:</span>
+        <span class="info-value">{{ zone.latitude | number:'1.4' }}, {{ zone.longitude | number:'1.4' }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">📏 Rayon:</span>
+        <span class="info-value">{{ formatRadius(zone.radiusMeters) }}</span>
+      </div>
+      <div class="info-row" *ngIf="zone.parentId">
+        <span class="info-label">👪 Zone parente:</span>
+        <span class="info-value">{{ zone.parentId | slice:0:8 }}...</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-footer">
+    <span class="created-date">🕐 Créée le {{ zone.createdAt | date:'dd/MM/yyyy' }}</span>
+  </div>
+</div>

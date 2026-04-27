@@ -1,0 +1,49 @@
+# Créer .gitignore
+cat > .gitignore << 'EOF'
+# Angular cache
+Frontend/.angular/
+Frontend/node_modules/
+Frontend/dist/
+
+# Backend build
+Backend/build/
+Backend/.gradle/
+Backend/bin/
+Backend/out/
+
+# Docker volumes
+*.pid
+*.seed
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+
+# Mobile
+mobile/node_modules/
+mobile/build/
+mobile/.gradle/
+
+# Fichiers volumineux
+*.pack
+*.jar
+*.war
+*.zip
+*.tar.gz
+EOF

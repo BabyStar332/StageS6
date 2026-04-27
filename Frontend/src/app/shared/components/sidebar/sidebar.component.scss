@@ -1,0 +1,208 @@
+// src/app/shared/components/sidebar/sidebar.component.scss
+@use 'src/app/theme/variables' as *;
+@use 'src/app/theme/mixins' as *;
+
+.sidebar {
+  position: fixed;
+  top: 70px;
+  left: 0;
+  bottom: 0;
+  width: 260px;
+  @include glass-panel($bg: rgba(15, 26, 36, 0.25), $border: $glass-border-light, $blur: $blur-lg, $radius: 0);
+  border-right: $glass-border;
+  transition: all $transition-normal;
+  z-index: 1020;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  @include custom-scrollbar;
+
+  &.collapsed {
+    width: 70px;
+
+    .sidebar-header {
+      justify-content: center;
+      padding: $spacing-5 0;
+    }
+
+    .label {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .icon {
+      margin: 0;
+      font-size: $font-size-xl;
+    }
+
+    &:hover {
+      width: 260px;
+      box-shadow: $shadow-lg;
+
+      .label {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .icon {
+        margin-right: $spacing-3;
+        font-size: $font-size-lg;
+      }
+
+      .sidebar-header {
+        justify-content: flex-end;
+        padding: $spacing-5 $spacing-6;
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    transform: translateX(-100%);
+    box-shadow: none;
+
+    &.mobile-open {
+      transform: translateX(0);
+      box-shadow: $shadow-lg;
+    }
+
+    &:not(.mobile-open) {
+      width: 0;
+    }
+  }
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: flex-end;
+  padding: $spacing-5 $spacing-6;
+  margin-bottom: $spacing-6;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all $transition-normal;
+}
+
+.toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  @include glass-panel($bg: rgba(255,255,255,0.1), $radius: $radius-md);
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: rgba(255,255,255,0.2);
+    transform: scale(1.05);
+  }
+
+  .icon-chevron {
+    font-size: $font-size-base;
+    color: $text-secondary;
+    transition: transform $transition-normal;
+
+    &.rotated {
+      transform: rotate(180deg);
+    }
+  }
+}
+
+.sidebar-nav {
+  padding: 0 $spacing-3;
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  li {
+    margin-bottom: 4px;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: $radius-md;
+    color: $text-secondary;
+    text-decoration: none;
+    transition: all $transition-fast;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(90deg, rgba(255,255,255,0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    &:hover {
+      color: $text-primary;
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateX(4px);
+
+      &::before { opacity: 1; }
+      .icon { color: $text-primary; transform: scale(1.05); }
+    }
+
+    &.active {
+      background: rgba(255, 255, 255, 0.15);
+      color: $text-primary;
+      box-shadow: $shadow-sm;
+      border: 1px solid rgba(255,255,255,0.2);
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 3px;
+        height: 60%;
+        background: $accent;
+        border-radius: 0 2px 2px 0;
+      }
+
+      .icon { color: $accent; }
+    }
+  }
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  margin-right: $spacing-3;
+  font-size: $font-size-lg;
+  transition: all $transition-fast;
+  flex-shrink: 0;
+}
+
+.label {
+  font-size: $font-size-sm;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: all $transition-fast;
+}
+
+.menu-badge {
+  margin-left: auto;
+  padding: 2px 6px;
+  background: $danger;
+  color: white;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  min-width: 18px;
+  text-align: center;
+}
+
+.menu-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: $spacing-3 0;
+}

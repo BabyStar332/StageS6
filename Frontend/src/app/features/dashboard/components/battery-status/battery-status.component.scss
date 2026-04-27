@@ -1,0 +1,138 @@
+.battery-status {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.loading-state {
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+  
+  .spinner {
+    width: 30px;
+    height: 30px;
+    border: 2px solid #e5e7eb;
+    border-top-color: #667eea;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: #9ca3af;
+}
+
+.battery-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f3f4f6;
+  
+  .average-battery {
+    text-align: center;
+    
+    .average-value {
+      font-size: 36px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+    
+    .average-label {
+      font-size: 12px;
+      color: #6b7280;
+    }
+  }
+  
+  .battery-stats {
+    display: flex;
+    gap: 20px;
+    
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+      
+      .count {
+        font-weight: 600;
+        font-size: 16px;
+      }
+      
+      .label {
+        font-size: 12px;
+        color: #6b7280;
+      }
+      
+      &.good .dot { background: #10b981; }
+      &.low .dot { background: #f59e0b; }
+      &.critical .dot { background: #ef4444; }
+    }
+  }
+}
+
+.battery-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  
+  .battery-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    
+    .device-name {
+      width: 100px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #374151;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .battery-bar-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      
+      .battery-bar {
+        flex: 1;
+        height: 8px;
+        background: #e5e7eb;
+        border-radius: 4px;
+        overflow: hidden;
+        
+        .battery-fill {
+          height: 100%;
+          transition: width 0.3s;
+        }
+      }
+      
+      .battery-value {
+        width: 40px;
+        font-size: 12px;
+        font-weight: 500;
+        text-align: right;
+      }
+    }
+    
+    &.good .battery-fill { background: #10b981; }
+    &.low .battery-fill { background: #f59e0b; }
+    &.critical .battery-fill { background: #ef4444; }
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

@@ -1,0 +1,16 @@
+<div class="location-timeline">
+  <div class="timeline-container" *ngFor="let date of dateGroups">
+    <div class="timeline-date">
+      <div class="date-badge">{{ date }}</div>
+    </div>
+    <div class="timeline-items">
+      <div class="timeline-item" *ngFor="let location of groupedLocations.get(date)">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <div class="timeline-time">{{ formatTime(location.timestamp) }}</div>
+          <div class="timeline-coords">{{ formatCoords(location.latitude, location.longitude) }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

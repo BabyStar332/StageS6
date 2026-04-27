@@ -1,0 +1,92 @@
+.user-filters {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.filter-group {
+  flex: 1;
+  min-width: 150px;
+  
+  &.search-group {
+    flex: 2;
+  }
+}
+
+.filter-input, .filter-select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  
+  &:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+}
+
+.nni-filters {
+  display: flex;
+  gap: 4px;
+}
+
+.filter-btn {
+  padding: 8px 12px;
+  background: #f3f4f6;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+  
+  &:hover {
+    background: #e5e7eb;
+  }
+  
+  &.active {
+    background: #667eea;
+    color: white;
+  }
+}
+
+.reset-btn {
+  padding: 8px 16px;
+  background: #f3f4f6;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  
+  &:hover {
+    background: #e5e7eb;
+  }
+}
+
+@media (max-width: 768px) {
+  .filter-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .nni-filters {
+    justify-content: space-between;
+    
+    .filter-btn {
+      flex: 1;
+    }
+  }
+  
+  .reset-btn {
+    width: 100%;
+  }
+}

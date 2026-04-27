@@ -1,0 +1,75 @@
+<div class="zone-detail-container" *ngIf="!isLoading && zone">
+  <div class="detail-header">
+    <button class="back-btn" (click)="goBack()">
+      ← Retour
+    </button>
+    <div class="action-buttons">
+      <button class="edit-btn" (click)="edit()">✏️ Modifier</button>
+      <button class="delete-btn" (click)="deleteZone()">🗑️ Supprimer</button>
+    </div>
+  </div>
+
+  <div class="detail-card">
+    <div class="zone-header">
+      <div class="zone-icon">📍</div>
+      <div class="zone-info">
+        <h1>{{ zone.name }}</h1>
+        <p class="zone-id">ID: {{ zone.id }}</p>
+      </div>
+    </div>
+
+    <div class="zone-stats">
+      <div class="stat-card">
+        <div class="stat-icon">📍</div>
+        <div class="stat-info">
+          <div class="stat-value">{{ zone.latitude }}, {{ zone.longitude }}</div>
+          <div class="stat-label">Coordonnées</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">📏</div>
+        <div class="stat-info">
+          <div class="stat-value">{{ formatRadius(zone.radiusMeters) }}</div>
+          <div class="stat-label">Rayon</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">👤</div>
+        <div class="stat-info">
+          <div class="stat-value">{{ zone.userId | slice:0:8 }}...</div>
+          <div class="stat-label">ID Utilisateur</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-section">
+      <h3>Visualisation de la zone</h3>
+      <div id="zone-map" class="map-container"></div>
+    </div>
+
+    <div class="zone-details">
+      <h3>Informations</h3>
+      <div class="details-grid">
+        <div class="detail-item">
+          <span class="detail-label">Créé le:</span>
+          <span class="detail-value">{{ zone.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Mis à jour le:</span>
+          <span class="detail-value">{{ zone.updatedAt | date:'dd/MM/yyyy HH:mm' }}</span>
+        </div>
+        <div class="detail-item" *ngIf="zone.parentId">
+          <span class="detail-label">Zone parente:</span>
+          <span class="detail-value">{{ zone.parentId | slice:0:8 }}...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="loading-state" *ngIf="isLoading">
+  <div class="spinner"></div>
+  <p>Chargement...</p>
+</div>

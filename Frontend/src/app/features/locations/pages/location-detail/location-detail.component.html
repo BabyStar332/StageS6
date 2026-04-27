@@ -1,0 +1,51 @@
+<div class="location-detail-container" *ngIf="!isLoading && location">
+  <div class="detail-header">
+    <button class="back-btn" (click)="goBack()">
+      ← Retour
+    </button>
+    <h1>Détail de la localisation</h1>
+  </div>
+
+  <div class="detail-card">
+    <div class="info-section">
+      <h3>Informations générales</h3>
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">ID:</span>
+          <span class="info-value">{{ location.id }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Appareil:</span>
+          <span class="info-value">{{ device?.name || location.deviceId }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Date et heure:</span>
+          <span class="info-value">{{ formatDate(location.timestamp) }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Latitude:</span>
+          <span class="info-value">{{ location.latitude | number:'1.6' }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Longitude:</span>
+          <span class="info-value">{{ location.longitude | number:'1.6' }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Zone géofence:</span>
+          <span class="info-value" *ngIf="location.geofenceZoneId">ID: {{ location.geofenceZoneId | slice:0:8 }}...</span>
+          <span class="info-value" *ngIf="!location.geofenceZoneId">Hors zone</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-section">
+      <h3>Visualisation sur la carte</h3>
+      <div id="location-detail-map" class="map-container"></div>
+    </div>
+  </div>
+</div>
+
+<div class="loading-state" *ngIf="isLoading">
+  <div class="spinner"></div>
+  <p>Chargement...</p>
+</div>

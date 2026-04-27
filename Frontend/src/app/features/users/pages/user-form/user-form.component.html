@@ -1,0 +1,117 @@
+<div class="user-form-container">
+  <div class="form-header">
+    <h1>{{ isEditMode ? 'Modifier l\'utilisateur' : 'Nouvel utilisateur' }}</h1>
+  </div>
+
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Chargement...</p>
+  </div>
+
+  <form [formGroup]="userForm" (ngSubmit)="onSubmit()" *ngIf="!isLoading">
+    <div class="form-card">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">Prénom</label>
+          <input
+            type="text"
+            id="firstName"
+            formControlName="firstName"
+            placeholder="Prénom"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="lastName">Nom</label>
+          <input
+            type="text"
+            id="lastName"
+            formControlName="lastName"
+            placeholder="Nom"
+          >
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="username">Nom d'utilisateur *</label>
+        <input
+          type="text"
+          id="username"
+          formControlName="username"
+          placeholder="Nom d'utilisateur"
+          [class.is-invalid]="userForm.get('username')?.touched && userForm.get('username')?.invalid"
+        >
+        <small class="error" *ngIf="getControlError('username')">{{ getControlError('username') }}</small>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          placeholder="email@exemple.com"
+          [class.is-invalid]="userForm.get('email')?.touched && userForm.get('email')?.invalid"
+        >
+        <small class="error" *ngIf="getControlError('email')">{{ getControlError('email') }}</small>
+      </div>
+
+      <div class="form-group">
+        <label for="nni">NNI (Numéro National d'Identification)</label>
+        <input
+          type="text"
+          id="nni"
+          formControlName="nni"
+          placeholder="10 chiffres"
+          [class.is-invalid]="userForm.get('nni')?.touched && userForm.get('nni')?.invalid"
+        >
+        <small class="hint">Format: 10 chiffres (ex: 0889207343)</small>
+        <small class="error" *ngIf="getControlError('nni')">{{ getControlError('nni') }}</small>
+      </div>
+
+      <div class="form-group" *ngIf="!isEditMode">
+        <label for="password">Mot de passe *</label>
+        <input
+          type="password"
+          id="password"
+          formControlName="password"
+          placeholder="Mot de passe"
+          [class.is-invalid]="userForm.get('password')?.touched && userForm.get('password')?.invalid"
+        >
+        <small class="hint">Minimum 6 caractères</small>
+        <small class="error" *ngIf="getControlError('password')">{{ getControlError('password') }}</small>
+      </div>
+
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input type="checkbox" formControlName="enabled">
+          <span>Compte actif</span>
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label>Rôles *</label>
+        <div class="checkbox-group">
+          <label *ngFor="let role of availableRoles" class="checkbox-label">
+            <input 
+              type="checkbox" 
+              [checked]="isRoleSelected(role)"
+              (change)="toggleRole(role, $event)"
+            >
+            <span>{{ role }}</span>
+          </label>
+        </div>
+        <small class="error" *ngIf="userForm.get('roles')?.touched && !userForm.get('roles')?.value?.length">
+          Au moins un rôle est requis
+        </small>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" (click)="cancel()">Annuler</button>
+        <button type="submit" class="btn-submit" [disabled]="userForm.invalid">
+          {{ isEditMode ? 'Mettre à jour' : 'Créer' }}
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,28 @@
+<div class="recent-locations">
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="spinner"></div>
+  </div>
+
+  <div class="empty-state" *ngIf="!isLoading && locations.length === 0">
+    <p>Aucune localisation récente</p>
+  </div>
+
+  <div class="locations-list" *ngIf="!isLoading && locations.length > 0">
+    <div class="location-item" *ngFor="let location of locations" (click)="viewLocation(location.id)">
+      <div class="location-icon">📍</div>
+      <div class="location-info">
+        <div class="location-device">{{ location.deviceName }}</div>
+        <div class="location-coords">
+          {{ location.latitude | number:'1.4' }}, {{ location.longitude | number:'1.4' }}
+        </div>
+      </div>
+      <div class="location-time">
+        {{ formatDate(location.timestamp) }}
+      </div>
+    </div>
+  </div>
+
+  <div class="view-all" *ngIf="!isLoading && locations.length > 0">
+    <a routerLink="/locations">Voir toutes les localisations →</a>
+  </div>
+</div>

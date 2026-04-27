@@ -1,0 +1,90 @@
+// src/app/features/devices/components/device-card/device-card.component.scss
+@use 'src/app/theme/variables' as *;
+@use 'src/app/theme/mixins' as *;
+
+.device-card {
+  @include glass-card-interactive;
+  padding: $spacing-4;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+}
+
+.device-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  
+  .device-title {
+    display: flex;
+    align-items: center;
+    gap: $spacing-3;
+    
+    .icon {
+      width: 40px;
+      height: 40px;
+      border-radius: $radius-md;
+      background: rgba(255, 255, 255, 0.1);
+      color: $accent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: $font-size-lg;
+    }
+    
+    h3 {
+      margin: 0;
+      font-size: $font-size-base;
+      color: $text-primary;
+    }
+  }
+  
+  .status-badge {
+    padding: 4px 8px;
+    border-radius: $radius-full;
+    font-size: 11px;
+    font-weight: 600;
+    
+    &.online { background: rgba($success, 0.2); color: $success; }
+    &.offline { background: rgba($danger, 0.2); color: $danger; }
+  }
+}
+
+.device-details {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  
+  .detail-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+    .label {
+      display: flex;
+      align-items: center;
+      gap: $spacing-2;
+      
+      i { color: $accent; width: 16px; text-align: center; }
+    }
+    
+    .value { font-weight: 500; color: $text-primary; }
+  }
+}
+
+.device-actions {
+  display: flex;
+  gap: $spacing-2;
+  margin-top: auto;
+  border-top: $glass-border-light;
+  padding-top: $spacing-3;
+  
+  button {
+    @include glass-button;
+    flex: 1;
+    padding: $spacing-2;
+    font-size: $font-size-sm;
+  }
+}

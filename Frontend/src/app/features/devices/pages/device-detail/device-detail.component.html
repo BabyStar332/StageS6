@@ -1,0 +1,103 @@
+<div class="device-detail-container" *ngIf="!isLoading && device">
+  <div class="detail-header">
+    <button class="back-btn" (click)="goBack()">
+      ← Retour
+    </button>
+    <div class="action-buttons">
+      <button class="edit-btn" (click)="edit()">✏️ Modifier</button>
+      <button class="delete-btn" (click)="deleteDevice()">🗑️ Supprimer</button>
+    </div>
+  </div>
+
+  <div class="detail-card">
+    <div class="device-header">
+      <div class="device-icon">{{ device.online ? '📱' : '📴' }}</div>
+      <div class="device-info">
+        <h1>{{ device.name }}</h1>
+        <p class="phone-ref">{{ device.phoneReference }}</p>
+      </div>
+      <div class="status-badge" [class.online]="device.online" [class.offline]="!device.online">
+        {{ getStatusIcon(device.online) }} {{ getStatusText(device.online) }}
+      </div>
+    </div>
+
+    <div class="device-stats">
+      <div class="stat-card">
+        <div class="stat-icon">🔋</div>
+        <div class="stat-info">
+          <div class="stat-value">{{ device.batteryLevel }}%</div>
+          <div class="stat-label">Batterie</div>
+          <div class="battery-bar">
+            <div class="battery-fill" [style.width.%]="device.batteryLevel" [style.background]="getBatteryColor(device.batteryLevel)"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">📡</div>
+        <div class="stat-info">
+          <div class="stat-value">{{ getGpsSignalIcon(device.gpsSignal) }} {{ device.gpsSignal }}</div>
+          <div class="stat-label">Signal GPS</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">🕐</div>
+        <div class="stat-info">
+          <div class="stat-value">{{ device.lastConnection | date:'dd/MM/yyyy HH:mm' }}</div>
+          <div class="stat-label">Dernière connexion</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="device-details">
+      <h3>Informations techniques</h3>
+      <div class="details-grid">
+        <div class="detail-item">
+          <span class="detail-label">Modèle:</span>
+          <span class="detail-value">{{ device.deviceModel || 'Non spécifié' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Version OS:</span>
+          <span class="detail-value">{{ device.osVersion || 'Non spécifié' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Version App:</span>
+          <span class="detail-value">{{ device.appVersion || 'Non spécifié' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">ID Utilisateur:</span>
+          <span class="detail-value">{{ device.userId }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Créé le:</span>
+          <span class="detail-value">{{ device.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Mis à jour le:</span>
+          <span class="detail-value">{{ device.updatedAt | date:'dd/MM/yyyy HH:mm' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="recent-locations" *ngIf="locations.length > 0">
+      <h3>Dernières localisations</h3>
+      <div class="locations-list">
+        <div class="location-item" *ngFor="let location of locations">
+          <div class="location-icon">📍</div>
+          <div class="location-info">
+            <div class="location-coords">
+              {{ location.latitude | number:'1.6' }}, {{ location.longitude | number:'1.6' }}
+            </div>
+            <div class="location-time">{{ location.timestamp | date:'dd/MM/yyyy HH:mm:ss' }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="loading-state" *ngIf="isLoading">
+  <div class="spinner"></div>
+  <p>Chargement...</p>
+</div>

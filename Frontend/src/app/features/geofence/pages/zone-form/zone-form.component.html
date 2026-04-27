@@ -1,0 +1,76 @@
+<div class="zone-form-container">
+  <div class="form-header">
+    <h1>{{ isEditMode ? 'Modifier la zone' : 'Nouvelle zone géofence' }}</h1>
+  </div>
+
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Chargement...</p>
+  </div>
+
+  <form [formGroup]="zoneForm" (ngSubmit)="onSubmit()" *ngIf="!isLoading">
+    <div class="form-card">
+      <div class="form-group">
+        <label for="name">Nom de la zone *</label>
+        <input
+          type="text"
+          id="name"
+          formControlName="name"
+          placeholder="Ex: Maison, Bureau, École..."
+          [class.is-invalid]="zoneForm.get('name')?.touched && zoneForm.get('name')?.invalid"
+        >
+        <small class="error" *ngIf="getControlError('name')">{{ getControlError('name') }}</small>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="latitude">Latitude *</label>
+          <input
+            type="number"
+            step="any"
+            id="latitude"
+            formControlName="latitude"
+            placeholder="Ex: 33.5731"
+            [class.is-invalid]="zoneForm.get('latitude')?.touched && zoneForm.get('latitude')?.invalid"
+          >
+          <small class="hint">Valeur entre -90 et 90</small>
+          <small class="error" *ngIf="getControlError('latitude')">{{ getControlError('latitude') }}</small>
+        </div>
+
+        <div class="form-group">
+          <label for="longitude">Longitude *</label>
+          <input
+            type="number"
+            step="any"
+            id="longitude"
+            formControlName="longitude"
+            placeholder="Ex: -7.5898"
+            [class.is-invalid]="zoneForm.get('longitude')?.touched && zoneForm.get('longitude')?.invalid"
+          >
+          <small class="hint">Valeur entre -180 et 180</small>
+          <small class="error" *ngIf="getControlError('longitude')">{{ getControlError('longitude') }}</small>
+        </div>
+
+        <div class="form-group">
+          <label for="radiusMeters">Rayon (mètres) *</label>
+          <input
+            type="number"
+            id="radiusMeters"
+            formControlName="radiusMeters"
+            placeholder="Ex: 100"
+            [class.is-invalid]="zoneForm.get('radiusMeters')?.touched && zoneForm.get('radiusMeters')?.invalid"
+          >
+          <small class="hint">Entre 1 et 50 000 mètres</small>
+          <small class="error" *ngIf="getControlError('radiusMeters')">{{ getControlError('radiusMeters') }}</small>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" (click)="cancel()">Annuler</button>
+        <button type="submit" class="btn-submit" [disabled]="zoneForm.invalid">
+          {{ isEditMode ? 'Mettre à jour' : 'Créer' }}
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

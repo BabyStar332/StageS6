@@ -1,0 +1,15 @@
+<div class="dialog-overlay" *ngIf="visible" (click)="onCancel()">
+  <div class="dialog-container" [class]="data.type" (click)="$event.stopPropagation()">
+    <div class="dialog-header">
+      <h2>{{ data.title }}</h2>
+      <button class="close-btn" (click)="onCancel()">×</button>
+    </div>
+    <div class="dialog-body">
+      <p>{{ data.message }}</p>
+    </div>
+    <div class="dialog-footer">
+      <button class="btn-cancel" (click)="onCancel()">{{ data.cancelText }}</button>
+      <button class="btn-confirm" (click)="onConfirm()">{{ data.confirmText }}</button>
+    </div>
+  </div>
+</div>

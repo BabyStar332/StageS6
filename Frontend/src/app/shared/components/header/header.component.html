@@ -1,0 +1,48 @@
+<header class="header">
+  <div class="header-container">
+    <!-- Logo -->
+    <div class="logo">
+      <a routerLink="/dashboard">
+        <span class="logo-text">Family Tracker</span>
+      </a>
+    </div>
+
+    <!-- User Menu Desktop -->
+    <div class="user-menu">
+      <button class="user-avatar" (click)="toggleUserMenu()">
+        <span class="avatar-initials">{{ userInitials }}</span>
+        <i class="icon-chevron-down" [class.rotate]="isUserMenuOpen"></i>
+      </button>
+      
+      <!-- CORRECTION: closeMenus() → closeUserMenu() -->
+      <div class="dropdown-menu" *ngIf="isUserMenuOpen" appClickOutside (clickOutside)="closeUserMenu()">
+        <div class="user-info">
+          <span class="user-name">{{ user?.firstName }} {{ user?.lastName }}</span>
+          <span class="user-email">{{ user?.email }}</span>
+          <span class="user-roles">
+            <span class="role-badge" *ngFor="let role of user?.roles">{{ role }}</span>
+          </span>
+        </div>
+        <div class="divider"></div>
+        <button class="dropdown-item" (click)="goToProfile()">
+          <i class="icon-profile"></i>
+          <span>Mon profil</span>
+        </button>
+        <button class="dropdown-item" (click)="goToSettings()">
+          <i class="icon-settings"></i>
+          <span>Paramètres</span>
+        </button>
+        <div class="divider"></div>
+        <button class="dropdown-item logout" (click)="logout()">
+          <i class="icon-logout"></i>
+          <span>Déconnexion</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" (click)="toggleMobileSidebar()">
+      <i class="icon-menu"></i>
+    </button>
+  </div>
+</header>

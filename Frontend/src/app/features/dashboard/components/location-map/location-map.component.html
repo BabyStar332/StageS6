@@ -1,0 +1,21 @@
+<div class="location-map-container">
+  <div class="map-header">
+    <h3>Carte des localisations</h3>
+    <button class="refresh-btn" (click)="refreshMap()" [disabled]="isLoading">
+      🔄 Rafraîchir
+    </button>
+  </div>
+  
+  <div class="loading-overlay" *ngIf="isLoading">
+    <div class="spinner"></div>
+  </div>
+  
+  <div id="location-map" class="map"></div>
+  
+  <div class="map-legend">
+    <span>🟢 Fort</span>
+    <span>🟡 Bon</span>
+    <span>🟠 Faible</span>
+    <span>🔴 Aucun signal</span>
+  </div>
+</div>

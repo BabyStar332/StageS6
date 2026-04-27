@@ -1,0 +1,44 @@
+<div class="location-filters">
+  <div class="filter-row">
+    <div class="filter-group">
+      <input
+        type="text"
+        [value]="searchTerm"
+        (input)="onSearch($event)"
+        placeholder="Rechercher..."
+        class="filter-input"
+      >
+    </div>
+    
+    <div class="filter-group">
+      <select [value]="selectedDeviceId || ''" (change)="onDeviceChange($event)" class="filter-select">
+        <option value="">Tous les appareils</option>
+        <option *ngFor="let device of devices" [value]="device.id">
+          {{ device.name }}
+        </option>
+      </select>
+    </div>
+    
+    <div class="filter-group">
+      <input
+        type="date"
+        [value]="startDate"
+        (input)="onStartDateChange($event)"
+        class="filter-input"
+        placeholder="Date début"
+      >
+    </div>
+    
+    <div class="filter-group">
+      <input
+        type="date"
+        [value]="endDate"
+        (input)="onEndDateChange($event)"
+        class="filter-input"
+        placeholder="Date fin"
+      >
+    </div>
+    
+    <button class="reset-btn" (click)="onReset()">Réinitialiser</button>
+  </div>
+</div>

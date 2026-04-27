@@ -1,0 +1,7 @@
+/* src/styles.scss */
+/* Import Theme Configuration */
+@use 'app/theme/variables' as *;
+@use 'app/theme/mixins' as *;
+@use 'app/theme/global';
+
+/* Additional global overrides can go here */

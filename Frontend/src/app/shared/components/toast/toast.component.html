@@ -1,0 +1,12 @@
+<div class="toast-container" *ngIf="visible">
+  <div class="toast" [class]="message?.type">
+    <span class="toast-icon">
+      <span *ngIf="message?.type === 'success'">✓</span>
+      <span *ngIf="message?.type === 'error'">✗</span>
+      <span *ngIf="message?.type === 'warning'">⚠</span>
+      <span *ngIf="message?.type === 'info'">ℹ</span>
+    </span>
+    <span class="toast-message">{{ message?.text }}</span>
+    <button class="toast-close" (click)="close()">×</button>
+  </div>
+</div>

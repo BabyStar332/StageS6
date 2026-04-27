@@ -1,0 +1,64 @@
+// src/app/theme/_global.scss
+@use 'variables' as *;
+@use 'mixins' as *;
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: $font-family;
+  color: $text-primary;
+  // Fallback if index.html gradient isn't enough or to ensure consistency
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Global scrollbar
+body {
+  @include custom-scrollbar;
+}
+
+// Typography resets
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 0;
+  font-weight: 600;
+  color: $text-primary;
+}
+
+p {
+  color: $text-secondary;
+  line-height: 1.6;
+}
+
+a {
+  color: $accent;
+  text-decoration: none;
+  transition: color $transition-fast;
+  
+  &:hover {
+    color: lighten($accent, 10%);
+  }
+}
+
+// Reusable Utilities
+.text-gradient {
+  @include text-gradient;
+}
+
+.glass-container {
+  @include glass-panel;
+}
+
+.glass-card {
+  @include glass-card-interactive;
+}
+
+.glass-btn {
+  @include glass-button;
+}
+
+.glass-input {
+  @include glass-input;
+}

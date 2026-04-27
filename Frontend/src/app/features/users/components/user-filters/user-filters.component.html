@@ -1,0 +1,45 @@
+<div class="user-filters">
+  <div class="filter-row">
+    <div class="filter-group search-group">
+      <input
+        type="text"
+        [value]="searchTerm"
+        (input)="onSearch($event)"
+        placeholder="Rechercher par nom, email..."
+        class="filter-input"
+      >
+    </div>
+    
+    <div class="filter-group">
+      <select [value]="selectedRole || ''" (change)="onRoleChange($event)" class="filter-select">
+        <option value="">Tous les rôles</option>
+        <option *ngFor="let role of availableRoles" [value]="role">
+          {{ role }}
+        </option>
+      </select>
+    </div>
+    
+    <div class="filter-group nni-filters">
+      <button 
+        class="filter-btn" 
+        [class.active]="filterByNni === null"
+        (click)="setNniFilter(null)">
+        Tous
+      </button>
+      <button 
+        class="filter-btn" 
+        [class.active]="filterByNni === true"
+        (click)="setNniFilter(true)">
+        ✓ Avec NNI
+      </button>
+      <button 
+        class="filter-btn" 
+        [class.active]="filterByNni === false"
+        (click)="setNniFilter(false)">
+        ✗ Sans NNI
+      </button>
+    </div>
+    
+    <button class="reset-btn" (click)="onReset()">Réinitialiser</button>
+  </div>
+</div>

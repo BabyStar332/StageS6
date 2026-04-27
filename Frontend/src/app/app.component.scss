@@ -1,0 +1,28 @@
+// src/app/app.component.scss
+@use 'src/app/theme/variables' as *;
+
+.app-main {
+  display: flex;
+  min-height: calc(100vh - 120px);
+  margin-top: 70px; /* Header height */
+  position: relative;
+  z-index: 1;
+}
+
+.app-content {
+  flex: 1;
+  margin-left: 260px; /* Sidebar width */
+  padding: $spacing-6;
+  transition: margin-left $transition-normal;
+  min-height: calc(100vh - 70px); // Full height minus header
+  
+  // No solid background here, let the body gradient shine through
+  background: transparent;
+}
+
+@media (max-width: 768px) {
+  .app-content {
+    margin-left: 0;
+    padding: $spacing-4;
+  }
+}

@@ -1,0 +1,122 @@
+<div class="main-layout">
+  <!-- Header -->
+  <header class="main-header">
+    <div class="header-left">
+      <button class="toggle-sidebar-btn" (click)="toggleSidebar()">
+        <i class="icon-menu"></i>
+      </button>
+      <div class="logo">
+        <a routerLink="/dashboard">
+          <img src="assets/images/logo.svg" alt="Family Tracker" class="logo-img">
+          <span class="logo-text">Family Tracker</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <!-- Notifications -->
+      <div class="notification-icon">
+        <a routerLink="/notifications" class="icon-link">
+          🔔
+          <span class="badge" *ngIf="unreadCount > 0">{{ unreadCount > 99 ? '99+' : unreadCount }}</span>
+        </a>
+      </div>
+
+      <!-- User Menu -->
+      <div class="user-menu">
+        <div class="user-avatar" (click)="toggleMobileMenu()">
+          <span class="avatar-initials">
+            {{ (currentUser?.firstName?.charAt(0) || '') + (currentUser?.lastName?.charAt(0) || '') }}
+          </span>
+          <i class="icon-chevron-down"></i>
+        </div>
+        
+        <div class="dropdown-menu" *ngIf="isMobileMenuOpen" (clickOutside)="toggleMobileMenu()">
+          <div class="user-info">
+            <span class="user-name">{{ currentUser?.firstName }} {{ currentUser?.lastName }}</span>
+            <span class="user-email">{{ currentUser?.email }}</span>
+            <span class="user-nni" *ngIf="currentUser?.nni">NNI: {{ currentUser?.nni }}</span>
+          </div>
+          <div class="divider"></div>
+          <a routerLink="/profile" class="dropdown-item" (click)="toggleMobileMenu()">
+            <i class="icon-profile"></i>
+            Mon profil
+          </a>
+          <a routerLink="/settings" class="dropdown-item" (click)="toggleMobileMenu()">
+            <i class="icon-settings"></i>
+            Paramètres
+          </a>
+          <div class="divider"></div>
+          <button class="dropdown-item logout" (click)="logout()">
+            <i class="icon-logout"></i>
+            Déconnexion
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="main-sidebar" [class.collapsed]="isSidebarCollapsed">
+    <nav class="sidebar-nav">
+      <ul>
+        <li>
+          <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+            <i class="icon-dashboard"></i>
+            <span class="nav-label">Tableau de bord</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/devices" routerLinkActive="active">
+            <i class="icon-device"></i>
+            <span class="nav-label">Appareils</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/geofence" routerLinkActive="active">
+            <i class="icon-geofence"></i>
+            <span class="nav-label">Zones géofence</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/locations" routerLinkActive="active">
+            <i class="icon-location"></i>
+            <span class="nav-label">Localisations</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/notifications" routerLinkActive="active">
+            <i class="icon-notification"></i>
+            <span class="nav-label">Notifications</span>
+            <span class="badge" *ngIf="unreadCount > 0">{{ unreadCount }}</span>
+          </a>
+        </li>
+        <li *ngIf="currentUser?.roles?.includes('ADMIN')">
+          <a routerLink="/users" routerLinkActive="active">
+            <i class="icon-user"></i>
+            <span class="nav-label">Utilisateurs</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" [class.sidebar-collapsed]="isSidebarCollapsed">
+    <div class="content-wrapper">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer" [class.sidebar-collapsed]="isSidebarCollapsed">
+    <div class="footer-content">
+      <span>&copy; {{ getCurrentYear() }} Family Tracker. Tous droits réservés.</span>
+      <span class="footer-links">
+        <a href="#">À propos</a>
+        <a href="#">Confidentialité</a>
+        <a href="#">Contact</a>
+      </span>
+    </div>
+  </footer>
+</div>

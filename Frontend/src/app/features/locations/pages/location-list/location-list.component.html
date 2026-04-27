@@ -1,0 +1,105 @@
+<div class="location-list-container">
+  <div class="header">
+    <h1>Localisations</h1>
+    <button class="btn-map" (click)="viewMap()">
+      🗺️ Voir la carte
+    </button>
+  </div>
+
+  <div class="filters-bar">
+    <div class="search-box">
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="onSearch($event)"
+        placeholder="Rechercher par appareil..."
+        class="search-input"
+      >
+      <span class="search-icon">🔍</span>
+    </div>
+
+    <div class="filter-group">
+      <select [(ngModel)]="selectedDeviceId" (ngModelChange)="onDeviceChange($event)" class="filter-select">
+        <option [value]="null">Tous les appareils</option>
+        <option *ngFor="let device of devices | keyvalue" [value]="device.key">
+          {{ device.value.name }}
+        </option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <input
+        type="date"
+        [(ngModel)]="startDate"
+        (ngModelChange)="onDateChange()"
+        class="date-input"
+        placeholder="Date début"
+      >
+    </div>
+
+    <div class="filter-group">
+      <input
+        type="date"
+        [(ngModel)]="endDate"
+        (ngModelChange)="onDateChange()"
+        class="date-input"
+        placeholder="Date fin"
+      >
+    </div>
+
+    <button class="reset-btn" (click)="resetFilters()">Réinitialiser</button>
+  </div>
+
+  <div class="loading-spinner" *ngIf="isLoading">
+    <div class="spinner"></div>
+  </div>
+
+  <div class="locations-table-container" *ngIf="!isLoading && filteredLocations.length > 0">
+    <table class="locations-table">
+      <thead>
+        <tr>
+          <th>Appareil</th>
+          <th>Coordonnées</th>
+          <th>Date et heure</th>
+          <th>Zone</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let location of filteredLocations | paginate: { itemsPerPage: pageSize, currentPage: currentPage, totalItems: totalItems }">
+          <td class="device-name">
+            <span class="device-icon">📱</span>
+            {{ getDeviceName(location.deviceId) }}
+          </td>
+          <td class="coordinates">
+            {{ location.latitude | number:'1.6' }}, {{ location.longitude | number:'1.6' }}
+          </td>
+          <td class="timestamp">
+            {{ formatDate(location.timestamp) }}
+          </td>
+          <td class="zone">
+            <span *ngIf="location.geofenceZoneId" class="zone-badge">📍 Dans une zone</span>
+            <span *ngIf="!location.geofenceZoneId" class="no-zone-badge">🌍 Hors zone</span>
+          </td>
+          <td class="actions">
+            <button class="view-btn" (click)="viewLocation(location.id)" title="Voir détails">👁️</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="empty-state" *ngIf="!isLoading && filteredLocations.length === 0">
+    <div class="empty-icon">📍</div>
+    <p>Aucune localisation trouvée</p>
+    <button class="btn-secondary" (click)="resetFilters()">Réinitialiser les filtres</button>
+  </div>
+
+  <div class="pagination-container" *ngIf="totalItems > pageSize">
+    <pagination-controls
+      (pageChange)="onPageChange($event)"
+      previousLabel="Précédent"
+      nextLabel="Suivant"
+    ></pagination-controls>
+  </div>
+</div>

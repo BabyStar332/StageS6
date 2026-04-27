@@ -1,0 +1,45 @@
+<div class="device-list-container">
+  <div class="header">
+    <h1>Appareils</h1>
+    <button class="btn-primary" (click)="createDevice()">
+      + Nouvel appareil
+    </button>
+  </div>
+
+  <app-device-filters
+    [searchTerm]="searchTerm"
+    [filterOnline]="filterOnline"
+    [filterLowBattery]="filterLowBattery"
+    (searchChange)="onSearch($event)"
+    (filterChange)="onFilterChange()"
+    (reset)="resetFilters()"
+  ></app-device-filters>
+
+  <div class="loading-spinner" *ngIf="isLoading">
+    <div class="spinner"></div>
+  </div>
+
+  <div class="devices-grid" *ngIf="!isLoading">
+    <app-device-card
+      *ngFor="let device of filteredDevices | paginate: { itemsPerPage: pageSize, currentPage: currentPage, totalItems: totalItems }"
+      [device]="device"
+      (view)="viewDevice($event)"
+      (edit)="editDevice($event)"
+      (delete)="deleteDevice($event)"
+    ></app-device-card>
+  </div>
+
+  <div class="empty-state" *ngIf="!isLoading && filteredDevices.length === 0">
+    <div class="empty-icon">📱</div>
+    <p>Aucun appareil trouvé</p>
+    <button class="btn-secondary" (click)="createDevice()">Créer un appareil</button>
+  </div>
+
+  <div class="pagination-container" *ngIf="totalItems > pageSize">
+    <pagination-controls
+      (pageChange)="onPageChange($event)"
+      previousLabel="Précédent"
+      nextLabel="Suivant"
+    ></pagination-controls>
+  </div>
+</div>
