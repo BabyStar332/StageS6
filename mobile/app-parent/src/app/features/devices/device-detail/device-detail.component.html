@@ -1,0 +1,65 @@
+<GridLayout rows="auto, *">
+    <GridLayout row="0" columns="auto, *, auto" class="header">
+        <Button col="0" text="&#xf060;" class="fas btn-back" (tap)="onBack()"></Button>
+        <Label col="1" text="Détails de l'appareil" class="title"></Label>
+        <Button col="2" text="&#xf304;" class="fas btn-edit" (tap)="onEdit()"></Button>
+    </GridLayout>
+
+    <ScrollView row="1" class="page-container" *ngIf="device$ | async as device">
+        <StackLayout class="content">
+            <!-- Hero Card -->
+            <StackLayout class="hero-card">
+                <StackLayout class="device-icon-large">
+                    <Label text="&#xf3cd;" class="fas"></Label>
+                </StackLayout>
+                <Label [text]="device.name" class="device-name-large"></Label>
+                <Label [text]="device.deviceModel || 'Modèle inconnu'" class="device-model-large"></Label>
+                
+                <GridLayout columns="*, *" class="quick-stats">
+                    <app-battery-bar col="0" [level]="device.batteryLevel" size="md"></app-battery-bar>
+                    <app-gps-signal-icon col="1" [signal]="device.gpsSignal" [size]="20"></app-gps-signal-icon>
+                </GridLayout>
+            </StackLayout>
+
+            <!-- Status & Actions -->
+            <StackLayout class="section">
+                <GridLayout columns="*, auto" class="info-row">
+                    <StackLayout col="0">
+                        <Label text="Statut de connexion" class="info-label"></Label>
+                        <Label [text]="device.online ? 'En ligne' : 'Hors ligne'" [class]="device.online ? 'info-value online' : 'info-value offline'"></Label>
+                    </StackLayout>
+                    <Switch col="1" [checked]="device.online" (checkedChange)="onToggleOnline()"></Switch>
+                </GridLayout>
+
+                <GridLayout columns="*, auto" class="info-row">
+                    <StackLayout col="0">
+                        <Label text="Dernière connexion" class="info-label"></Label>
+                        <Label [text]="device.lastConnection | timeAgo" class="info-value"></Label>
+                    </StackLayout>
+                </GridLayout>
+            </StackLayout>
+
+            <!-- Technical Info -->
+            <StackLayout class="section">
+                <h2 text="Informations Techniques" class="section-title"></h2>
+                
+                <GridLayout columns="*, auto" class="info-row">
+                    <Label col="0" text="Référence" class="info-label"></Label>
+                    <Label col="1" [text]="device.phoneReference" class="info-value"></Label>
+                </GridLayout>
+
+                <GridLayout columns="*, auto" class="info-row">
+                    <Label col="0" text="Système d'exploitation" class="info-label"></Label>
+                    <Label col="1" [text]="device.osVersion || 'N/A'" class="info-value"></Label>
+                </GridLayout>
+
+                <GridLayout columns="*, auto" class="info-row">
+                    <Label col="0" text="Version de l'application" class="info-label"></Label>
+                    <Label col="1" [text]="device.appVersion || 'N/A'" class="info-value"></Label>
+                </GridLayout>
+            </StackLayout>
+
+            <Button text="Supprimer l'appareil" class="btn-danger" (tap)="onDelete()"></Button>
+        </StackLayout>
+    </ScrollView>
+</GridLayout>

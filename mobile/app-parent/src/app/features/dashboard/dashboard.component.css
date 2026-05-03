@@ -1,0 +1,284 @@
+.page-container {
+    background-color: #08081a;
+}
+
+.header {
+    padding: 40 20 20 20;
+    background: linear-gradient(to bottom, #0f0f2e, #08081a);
+}
+
+.greeting {
+    color: #94a3b8;
+    font-size: 14;
+}
+
+.user-name {
+    color: white;
+    font-size: 24;
+    font-weight: bold;
+}
+
+.notif-btn {
+    width: 40;
+    height: 40;
+    background-color: rgba(255, 255, 255, 0.07);
+    border-radius: 20;
+}
+
+.icon-bell {
+    font-size: 20;
+    color: #cbd5e1;
+    left: 10;
+    top: 10;
+}
+
+.notif-badge {
+    background-color: #ef4444;
+    color: white;
+    font-size: 10;
+    font-weight: bold;
+    border-radius: 9;
+    min-width: 18;
+    height: 18;
+    text-align: center;
+    padding: 2;
+    left: 25;
+    top: -2;
+}
+
+.date-label {
+    color: #64748b;
+    font-size: 14;
+    margin-top: 5;
+}
+
+.content {
+    padding: 0 16 30 16;
+}
+
+.stats-grid {
+    margin-bottom: 20;
+}
+
+.stat-card {
+    background-color: rgba(255, 255, 255, 0.04);
+    border-width: 1;
+    border-color: rgba(255, 255, 255, 0.07);
+    border-radius: 16;
+    padding: 16;
+    margin: 6;
+}
+
+.stat-icon {
+    font-size: 18;
+    margin-bottom: 10;
+}
+
+.stat-value {
+    color: white;
+    font-size: 22;
+    font-weight: bold;
+}
+
+.stat-label {
+    color: #94a3b8;
+    font-size: 12;
+}
+
+.blue .stat-icon { color: #60a5fa; }
+.green .stat-icon { color: #4ade80; }
+.red .stat-icon { color: #f87171; }
+.orange .stat-icon { color: #fb923c; }
+
+.rate-card {
+    background: linear-gradient(to right, rgba(59, 130, 246, 0.12), rgba(139, 92, 246, 0.12));
+    border-width: 1;
+    border-color: rgba(255, 255, 255, 0.07);
+    border-radius: 16;
+    padding: 16;
+    margin-bottom: 20;
+}
+
+.rate-header {
+    margin-bottom: 10;
+}
+
+.rate-icon {
+    color: #3b82f6;
+    font-size: 16;
+    margin-right: 8;
+}
+
+.rate-title {
+    color: #cbd5e1;
+    font-size: 14;
+    font-weight: 500;
+}
+
+.rate-value {
+    color: #3b82f6;
+    font-weight: bold;
+}
+
+.progress-bg {
+    height: 8;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 4;
+}
+
+.progress-fill {
+    height: 8;
+    background: linear-gradient(to right, #3b82f6, #8b5cf6);
+    border-radius: 4;
+}
+
+.section {
+    margin-bottom: 20;
+}
+
+.section-header {
+    margin-bottom: 12;
+}
+
+.section-icon {
+    color: #3b82f6;
+    font-size: 15;
+    margin-right: 8;
+}
+
+.section-title {
+    color: white;
+    font-size: 16;
+    font-weight: 600;
+}
+
+.btn-link {
+    background-color: transparent;
+    color: #3b82f6;
+    font-size: 12;
+    border-width: 0;
+    padding: 0;
+}
+
+.device-item {
+    background-color: rgba(255, 255, 255, 0.04);
+    border-width: 1;
+    border-color: rgba(255, 255, 255, 0.06);
+    border-radius: 12;
+    padding: 12;
+    margin-bottom: 8;
+}
+
+.device-icon-box {
+    width: 36;
+    height: 36;
+    background-color: rgba(255, 255, 255, 0.07);
+    border-radius: 10;
+    text-align: center;
+    vertical-align: middle;
+    color: #94a3b8;
+    margin-right: 12;
+}
+
+.device-name {
+    color: white;
+    font-size: 14;
+    font-weight: 500;
+    margin-bottom: 4;
+}
+
+.status-pill {
+    font-size: 9;
+    font-weight: bold;
+    padding: 2 8;
+    border-radius: 10;
+    text-align: center;
+    margin-bottom: 4;
+}
+
+.online {
+    background-color: rgba(34, 197, 148, 0.15);
+    color: #4ade80;
+}
+
+.offline {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+}
+
+.notif-item {
+    background-color: rgba(255, 255, 255, 0.04);
+    border-width: 1;
+    border-color: rgba(255, 255, 255, 0.06);
+    border-radius: 12;
+    padding: 12;
+    margin-bottom: 8;
+}
+
+.notif-type {
+    font-size: 8;
+    font-weight: bold;
+    padding: 2 6;
+    border-radius: 4;
+    margin-right: 12;
+    vertical-align: top;
+}
+
+.notif-msg {
+    color: #cbd5e1;
+    font-size: 12;
+}
+
+.notif-time {
+    color: #64748b;
+    font-size: 10;
+    margin-top: 4;
+}
+
+.loading-indicator {
+    margin-top: 50;
+    margin-bottom: 50;
+}
+
+.error-message {
+    color: #ef4444;
+    text-align: center;
+    margin: 20;
+    padding: 16;
+    background-color: #fee2e2;
+    border-radius: 8;
+}
+
+.empty-state-small {
+    text-align: center;
+    padding: 32;
+}
+
+.empty-icon-small {
+    font-size: 32;
+    color: #94a3b8;
+    text-align: center;
+}
+
+.empty-text-small {
+    font-size: 14;
+    color: #64748b;
+    text-align: center;
+    margin-top: 8;
+}
+
+.btn-refresh {
+    background-color: #3b82f6;
+    color: white;
+    font-size: 14;
+    font-weight: bold;
+    border-radius: 8;
+    padding: 12;
+    margin: 20;
+}
+
+.notif-item.unread {
+    background-color: #eff6ff;
+    border-left-width: 3;
+    border-left-color: #3b82f6;
+}

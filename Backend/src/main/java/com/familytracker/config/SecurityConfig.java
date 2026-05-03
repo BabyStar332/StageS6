@@ -55,8 +55,10 @@ public class SecurityConfig {
                     "/health",
                     "/swagger-ui/**",
                     "/v3/api-docs/**",
-                    "/swagger-ui.html"
+                    "/swagger-ui.html",
+                    "/api/users"
                 ).permitAll()
+                .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/users").permitAll()
                 // Tous les autres endpoints nécessitent une authentification
                 .anyRequest().authenticated()
             )
@@ -83,11 +85,12 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of(
-            "http://localhost:4200",
-            "http://localhost:8081",
-            "http://localhost:8080",
-            "http://localhost:80"
+        config.setAllowedOriginPatterns(List.of(
+            "http://localhost:*",
+            "http://127.0.0.1:*",
+            "http://192.168.*",
+            "http://10.*",
+            "http://172.*"
         ));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
         config.setAllowedHeaders(List.of("*"));

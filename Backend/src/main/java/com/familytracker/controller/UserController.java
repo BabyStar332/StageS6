@@ -499,12 +499,12 @@ public class UserController {
     }
 
     /**
-     * POST /users - Créer un nouvel utilisateur (Admin seulement)
+     * POST /users - Créer un nouvel utilisateur (Public pour inscription ou Admin)
      */
     @PostMapping
-    @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Créer un nouvel utilisateur")
     public ResponseEntity<Map<String, Object>> createUser(@RequestBody Map<String, Object> userData) {
+        logger.info("🚀 REQUÊTE DE CRÉATION D'UTILISATEUR REÇUE : {}", userData.get("username"));
         try {
             logger.debug("Création d'un nouvel utilisateur: {}", userData.get("username"));
             
@@ -521,7 +521,13 @@ public class UserController {
             
             Map<String, Object> createdUser = keycloakUserService.createUser(userData);
             if (createdUser != null && !createdUser.isEmpty()) {
-                return new ResponseEntity<>(createdUser, HttpStatus.CREATED);
+                // ✅ Assigner le rôle PARENT par défaut lors de l'inscription
+                String userId = (String) createdUser.get("id");
+                keycloakUserService.addUserRole(userId, "PARENT");
+                
+                // Récupérer l'utilisateur à jour avec son rôle
+                Map<String, Object> finalUser = keycloakUserService.getUserById(userId);
+                return new ResponseEntity<>(finalUser, HttpStatus.CREATED);
             }
             
             Map<String, Object> error = new HashMap<>();

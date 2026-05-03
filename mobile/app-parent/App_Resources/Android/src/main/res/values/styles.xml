@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The default theme for the app -->
+    <style name="AppTheme" parent="AppThemeBase">
+    </style>
+
+    <!-- Base theme that can be customized -->
+    <style name="AppThemeBase" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/ns_primary</item>
+        <item name="colorPrimaryDark">@color/ns_primaryDark</item>
+        <item name="colorAccent">@color/ns_accent</item>
+    </style>
+
+    <!-- Theme for the launch screen -->
+    <style name="LaunchScreenTheme" parent="AppTheme">
+        <item name="android:windowBackground">@color/ns_primaryDark</item>
+    </style>
+
+    <!-- Base style for the toolbar that NativeScript might look for -->
+    <style name="NativeScriptToolbarStyleBase" parent="Widget.MaterialComponents.Toolbar">
+    </style>
+</resources>

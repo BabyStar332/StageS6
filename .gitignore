@@ -2,3 +2,39 @@
 "Frontend/node_modules/" 
 "Backend/.gradle/" 
 "Backend/build/" 
+
+
+node_modules/
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+.env.production
+
+# Build outputs
+dist/
+build/
+.gradle/
+*.apk
+*.ipa
+*.aab
+
+# Mobile platforms (généré automatiquement)
+mobile/app-child/platforms/
+mobile/app-parent/platforms/
+
+# Backend
+Backend/target/
+Backend/*.log
+Backend/hs_err_pid*.log
+Backend/replay_pid*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

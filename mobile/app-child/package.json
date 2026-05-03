@@ -1,0 +1,40 @@
+{
+  "name": "familytracker-child",
+  "version": "1.0.0",
+  "main": "src/main.ts",
+  "private": true,
+  "nativescript": {
+    "id": "org.nativescript.appchild"
+  },
+  "dependencies": {
+    "@angular/animations": "15.2.10",
+    "@angular/common": "15.2.10",
+    "@angular/compiler": "15.2.10",
+    "@angular/core": "15.2.10",
+    "@angular/forms": "15.2.10",
+    "@angular/platform-browser": "15.2.10",
+    "@angular/platform-browser-dynamic": "15.2.10",
+    "@angular/router": "15.2.10",
+    "@nativescript/angular": "15.2.0",
+    "@nativescript/core": "8.8.6",
+    "@nativescript/geolocation": "8.1.0",
+    "caniuse-lite": "^1.0.30001791",
+    "rxjs": "7.8.1",
+    "tslib": "2.5.0",
+    "zone.js": "0.12.0"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "15.2.10",
+    "@angular/compiler-cli": "15.2.10",
+    "@nativescript/android": "8.8.6",
+    "@nativescript/ios": "8.5.2",
+    "@nativescript/webpack": "5.0.17",
+    "@ngtools/webpack": "15.2.10",
+    "typescript": "4.9.5"
+  },
+  "scripts": {
+    "android": "ns run android",
+    "ios": "ns run ios",
+    "clean": "ns clean"
+  }
+}

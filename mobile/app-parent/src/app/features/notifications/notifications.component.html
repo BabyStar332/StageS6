@@ -1,0 +1,37 @@
+<GridLayout rows="auto, *">
+    <!-- Header -->
+    <GridLayout row="0" columns="auto, *, auto" class="header">
+        <Button col="0" text="&#xf060;" class="fas btn-back" (tap)="onBack()"></Button>
+        <Label col="1" text="Notifications" class="title"></Label>
+        <Button col="2" text="Tout lire" class="btn-action" (tap)="onMarkAllAsRead()"></Button>
+    </GridLayout>
+
+    <!-- List -->
+    <ScrollView row="1" class="page-container">
+        <StackLayout class="content">
+            <GridLayout *ngFor="let notif of (notifications$ | async)" 
+                        columns="auto, *, auto" class="notif-item" 
+                        [class.unread]="!notif.read" (tap)="onNotificationTap(notif)">
+                
+                <Label col="0" [text]="getNotifStyle(notif.type).label" 
+                       [style.backgroundColor]="getNotifStyle(notif.type).bg" 
+                       [style.color]="getNotifStyle(notif.type).color" class="notif-type"></Label>
+                
+                <StackLayout col="1" class="notif-content">
+                    <Label [text]="notif.message" textWrap="true" class="notif-msg"></Label>
+                    <Label [text]="notif.createdAt | timeAgo" class="notif-time"></Label>
+                </StackLayout>
+
+                <StackLayout col="2" class="notif-actions">
+                    <Label *ngIf="!notif.read" class="unread-dot"></Label>
+                    <Button text="&#xf2ed;" class="fas btn-delete" (tap)="onDelete(notif.id)"></Button>
+                </StackLayout>
+            </GridLayout>
+
+            <StackLayout *ngIf="(notifications$ | async)?.length === 0" class="empty-state">
+                <Label text="&#xf0f3;" class="fas empty-icon"></Label>
+                <Label text="Aucune notification" class="empty-text"></Label>
+            </StackLayout>
+        </StackLayout>
+    </ScrollView>
+</GridLayout>

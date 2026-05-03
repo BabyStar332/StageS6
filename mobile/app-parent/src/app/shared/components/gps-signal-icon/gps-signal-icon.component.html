@@ -1,0 +1,6 @@
+<StackLayout orientation="horizontal" verticalAlignment="bottom" [style.height]="size">
+    <StackLayout [class]="barCount >= 1 ? 'bar active' : 'bar'" [style.backgroundColor]="barCount >= 1 ? color : '#334155'" height="4"></StackLayout>
+    <StackLayout [class]="barCount >= 2 ? 'bar active' : 'bar'" [style.backgroundColor]="barCount >= 2 ? color : '#334155'" height="7"></StackLayout>
+    <StackLayout [class]="barCount >= 3 ? 'bar active' : 'bar'" [style.backgroundColor]="barCount >= 3 ? color : '#334155'" height="10"></StackLayout>
+    <StackLayout [class]="barCount >= 4 ? 'bar active' : 'bar'" [style.backgroundColor]="barCount >= 4 ? color : '#334155'" height="13"></StackLayout>
+</StackLayout>

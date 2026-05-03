@@ -1,4 +1,7 @@
 services:
+  # ============================================
+  # BASE DE DONNÉES PRINCIPALE
+  # ============================================
   postgres:
     image: postgres:15
     container_name: family-tracker-postgres
@@ -19,6 +22,9 @@ services:
       retries: 5
     restart: unless-stopped
 
+  # ============================================
+  # BASE DE DONNÉES KEYCLOAK
+  # ============================================
   keycloak-db:
     image: postgres:15
     container_name: family-tracker-keycloak-db
@@ -37,6 +43,9 @@ services:
       retries: 5
     restart: unless-stopped
 
+  # ============================================
+  # KEYCLOAK - AUTHENTIFICATION
+  # ============================================
   keycloak:
     image: quay.io/keycloak/keycloak:23.0.7
     container_name: family-tracker-keycloak
@@ -59,6 +68,9 @@ services:
       - family-network
     restart: unless-stopped
 
+  # ============================================
+  # BACKEND SPRING BOOT
+  # ============================================
   backend:
     build: ./Backend
     container_name: family-tracker-backend
@@ -84,6 +96,9 @@ services:
       - family-network
     restart: unless-stopped
 
+  # ============================================
+  # FRONTEND ANGULAR
+  # ============================================
   frontend:
     build:
       context: ./Frontend
@@ -95,11 +110,17 @@ services:
       - family-network
     restart: unless-stopped
 
+# ============================================
+# RÉSEAUX
+# ============================================
 networks:
   family-network:
     driver: bridge
     name: family-network
 
+# ============================================
+# VOLUMES
+# ============================================
 volumes:
   postgres_data:
     name: family-tracker-postgres-data

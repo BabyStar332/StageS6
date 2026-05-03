@@ -1,0 +1,8 @@
+import 'zone.js';
+import '@nativescript/angular/polyfills';
+import { platformNativeScript, runNativeScriptAngularApp } from '@nativescript/angular';
+import { AppModule } from './app/app.module';
+
+runNativeScriptAngularApp({
+  appModuleBootstrap: () => platformNativeScript().bootstrapModule(AppModule),
+});

@@ -1,0 +1,119 @@
+.page-container {
+    background-color: #08081a;
+}
+
+.header {
+    padding: 15 10;
+    background-color: #0f0f2e;
+}
+
+.btn-back, .btn-edit {
+    background-color: transparent;
+    color: white;
+    font-size: 18;
+    border-width: 0;
+}
+
+.title {
+    color: white;
+    font-size: 18;
+    font-weight: bold;
+    text-align: center;
+}
+
+.content {
+    padding: 20;
+}
+
+.profile-header {
+    align-items: center;
+    margin-bottom: 30;
+    text-align: center;
+}
+
+.avatar-large {
+    width: 100;
+    height: 100;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    border-radius: 50;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15;
+    horizontal-align: center;
+}
+
+.avatar-text {
+    color: white;
+    font-size: 36;
+    font-weight: bold;
+}
+
+.user-full-name {
+    color: white;
+    font-size: 24;
+    font-weight: bold;
+}
+
+.user-email {
+    color: #64748b;
+    font-size: 14;
+}
+
+.settings-group {
+    margin-bottom: 25;
+}
+
+.group-title {
+    color: #3b82f6;
+    font-size: 12;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 10;
+    padding-left: 5;
+}
+
+.setting-item {
+    background-color: rgba(255, 255, 255, 0.04);
+    border-radius: 12;
+    padding: 15;
+    margin-bottom: 8;
+}
+
+.item-icon {
+    color: #94a3b8;
+    font-size: 16;
+    margin-right: 15;
+}
+
+.item-text {
+    color: #cbd5e1;
+    font-size: 15;
+}
+
+.item-sub {
+    color: #475569;
+    font-size: 11;
+}
+
+.item-arrow {
+    color: #1e293b;
+    font-size: 12;
+}
+
+.btn-logout {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #f87171;
+    border-width: 1;
+    border-color: rgba(239, 68, 68, 0.2);
+    border-radius: 12;
+    padding: 15;
+    font-weight: bold;
+    margin-top: 10;
+}
+
+.app-version {
+    color: #1e293b;
+    font-size: 12;
+    text-align: center;
+    margin-top: 20;
+}

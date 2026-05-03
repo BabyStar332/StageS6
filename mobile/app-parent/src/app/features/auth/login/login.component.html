@@ -1,0 +1,52 @@
+<GridLayout class="login-page">
+    <!-- Background Decorative Elements -->
+    <AbsoluteLayout class="bg-decoration">
+        <StackLayout class="circle circle-1" left="-50" top="-50"></StackLayout>
+        <StackLayout class="circle circle-2" left="200" top="600"></StackLayout>
+    </AbsoluteLayout>
+
+    <ScrollView>
+        <StackLayout class="login-container">
+            <!-- Logo/Icon Area -->
+            <StackLayout class="logo-area">
+                <Label text="&#xf3cd;" class="fas logo-icon"></Label>
+                <Label text="Family Tracker" class="app-title"></Label>
+                <Label text="Surveillez et protégez vos proches" class="app-subtitle"></Label>
+            </StackLayout>
+
+            <!-- Login Form -->
+            <StackLayout class="form-card">
+                <Label text="Connexion" class="form-title"></Label>
+
+                <StackLayout class="input-field">
+                    <Label text="Nom d'utilisateur" class="input-label"></Label>
+                    <TextField [(ngModel)]="username" hint="nom@exemple.com" 
+                               autocorrect="false" autocapitalizationType="none" 
+                               keyboardType="email" class="input"></TextField>
+                </StackLayout>
+
+                <StackLayout class="input-field">
+                    <Label text="Mot de passe" class="input-label"></Label>
+                    <TextField [(ngModel)]="password" hint="••••••••" 
+                               secure="true" class="input"></TextField>
+                </StackLayout>
+
+                <Label *ngIf="errorMessage" [text]="errorMessage" class="error-label"></Label>
+
+                <Button text="Se connecter" class="btn-primary" (tap)="onLogin()" [isEnabled]="!isLoading"></Button>
+                
+                <ActivityIndicator [busy]="isLoading" class="loader"></ActivityIndicator>
+
+                <StackLayout class="footer-links">
+                    <Label text="Mot de passe oublié ?" class="link-text"></Label>
+                    <GridLayout columns="*, auto, *" class="divider">
+                        <StackLayout col="0" class="line"></StackLayout>
+                        <Label col="1" text="OU" class="or-text"></Label>
+                        <StackLayout col="2" class="line"></StackLayout>
+                    </GridLayout>
+                    <Label text="Créer un compte" class="link-text highlight" (tap)="onRegisterTap()"></Label>
+                </StackLayout>
+            </StackLayout>
+        </StackLayout>
+    </ScrollView>
+</GridLayout>

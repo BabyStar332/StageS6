@@ -1,0 +1,155 @@
+<ScrollView class="page-container">
+    <StackLayout>
+        <!-- Header -->
+        <GridLayout rows="auto, auto" columns="*, auto" class="header">
+            <StackLayout row="0" col="0">
+                <Label text="Bonjour," class="greeting"></Label>
+                <Label [text]="user?.firstName + ' ' + user?.lastName" class="user-name"></Label>
+            </StackLayout>
+            
+            <AbsoluteLayout row="0" col="1" class="notif-btn" (tap)="onNotificationTap()">
+                <Label text="&#xf0f3;" class="fas icon-bell"></Label>
+                <Label *ngIf="unreadCount > 0" [text]="unreadCount" class="notif-badge"></Label>
+            </AbsoluteLayout>
+
+            <Label row="1" col="0" colSpan="2" [text]="today" class="date-label"></Label>
+        </GridLayout>
+
+        <StackLayout class="content">
+            <!-- Loading Indicator -->
+            <ActivityIndicator *ngIf="isLoading" busy="true" class="loading-indicator"></ActivityIndicator>
+            
+            <!-- Error Message -->
+            <Label *ngIf="errorMessage" [text]="errorMessage" class="error-message" textWrap="true"></Label>
+
+            <!-- Stats Grid -->
+            <GridLayout rows="auto, auto" columns="*, *" class="stats-grid" *ngIf="!isLoading">
+                <StackLayout row="0" col="0" class="stat-card blue">
+                    <Label text="&#xf3cd;" class="fas stat-icon"></Label>
+                    <Label [text]="stats.totalDevices" class="stat-value"></Label>
+                    <Label text="Total" class="stat-label"></Label>
+                </StackLayout>
+                
+                <StackLayout row="0" col="1" class="stat-card green">
+                    <Label text="&#xf1eb;" class="fas stat-icon"></Label>
+                    <Label [text]="stats.onlineDevices" class="stat-value"></Label>
+                    <Label text="En ligne" class="stat-label"></Label>
+                </StackLayout>
+
+                <StackLayout row="1" col="0" class="stat-card red">
+                    <Label text="&#xf6ff;" class="fas stat-icon"></Label>
+                    <Label [text]="stats.offlineDevices" class="stat-value"></Label>
+                    <Label text="Hors ligne" class="stat-label"></Label>
+                </StackLayout>
+
+                <StackLayout row="1" col="1" class="stat-card orange">
+                    <Label text="&#xf243;" class="fas stat-icon"></Label>
+                    <Label [text]="stats.lowBatteryDevices" class="stat-value"></Label>
+                    <Label text="Batt. faible" class="stat-label"></Label>
+                </StackLayout>
+            </GridLayout>
+
+            <!-- Online Rate -->
+            <StackLayout class="rate-card" *ngIf="!isLoading">
+                <GridLayout columns="auto, *, auto" class="rate-header">
+                    <Label col="0" text="&#xf201;" class="fas rate-icon"></Label>
+                    <Label col="1" text="Taux de connexion" class="rate-title"></Label>
+                    <Label col="2" [text]="stats.onlinePercentage + '%'" class="rate-value"></Label>
+                </GridLayout>
+                <GridLayout class="progress-bg">
+                    <StackLayout [style.width]="getProgressWidth(stats.onlinePercentage)" class="progress-fill"></StackLayout>
+                </GridLayout>
+            </StackLayout>
+
+            <!-- Mes Appareils -->
+            <StackLayout class="section" *ngIf="!isLoading">
+                <GridLayout columns="auto, *, auto" class="section-header">
+                    <Label col="0" text="&#xf3cd;" class="fas section-icon"></Label>
+                    <Label col="1" text="Mes Appareils" class="section-title"></Label>
+                    <Button col="2" text="Voir tout >" class="btn-link" (tap)="onSeeAllDevices()"></Button>
+                </GridLayout>
+                
+                <StackLayout class="device-list">
+                    <StackLayout *ngIf="devices.length === 0" class="empty-state-small">
+                        <Label text="&#xf3cd;" class="fas empty-icon-small"></Label>
+                        <Label text="Aucun appareil" class="empty-text-small"></Label>
+                        <Label text="Appuyez sur + pour ajouter" class="empty-subtext-small"></Label>
+                    </StackLayout>
+                    
+                    <GridLayout *ngFor="let device of devices.slice(0, 3)" 
+                                columns="auto, *, auto" class="device-item" (tap)="onDeviceTap(device.id)">
+                        <StackLayout col="0" class="device-icon-box">
+                            <Label text="&#xf3cd;" class="fas"></Label>
+                        </StackLayout>
+                        <StackLayout col="1" class="device-info">
+                            <Label [text]="device.name" class="device-name"></Label>
+                            <app-battery-bar [level]="device.batteryLevel" size="sm"></app-battery-bar>
+                        </StackLayout>
+                        <StackLayout col="2" verticalAlignment="middle" horizontalAlignment="right">
+                            <Label [text]="device.online ? 'EN LIGNE' : 'HORS LIGNE'" 
+                                   [class]="device.online ? 'status-pill online' : 'status-pill offline'"></Label>
+                            <app-gps-signal-icon [signal]="device.gpsSignal"></app-gps-signal-icon>
+                        </StackLayout>
+                    </GridLayout>
+                </StackLayout>
+            </StackLayout>
+
+            <!-- Attention requise -->
+            <StackLayout class="section" *ngIf="!isLoading && criticalDevices.length > 0">
+                <GridLayout columns="auto, *, auto" class="section-header">
+                    <Label col="0" text="&#xf0e7;" class="fas section-icon"></Label>
+                    <Label col="1" text="⚠️ Attention requise" class="section-title"></Label>
+                    <Button col="2" text="Voir tout >" class="btn-link" (tap)="onSeeAllDevices()"></Button>
+                </GridLayout>
+                
+                <StackLayout class="device-list">
+                    <GridLayout *ngFor="let device of criticalDevices" 
+                                columns="auto, *, auto" class="device-item critical" (tap)="onDeviceTap(device.id)">
+                        <StackLayout col="0" class="device-icon-box">
+                            <Label text="&#xf3cd;" class="fas"></Label>
+                        </StackLayout>
+                        <StackLayout col="1" class="device-info">
+                            <Label [text]="device.name" class="device-name"></Label>
+                            <app-battery-bar [level]="device.batteryLevel" size="sm"></app-battery-bar>
+                        </StackLayout>
+                        <StackLayout col="2" verticalAlignment="middle" horizontalAlignment="right">
+                            <Label [text]="device.online ? 'EN LIGNE' : 'HORS LIGNE'" 
+                                   [class]="device.online ? 'status-pill online' : 'status-pill offline'"></Label>
+                            <app-gps-signal-icon [signal]="device.gpsSignal"></app-gps-signal-icon>
+                        </StackLayout>
+                    </GridLayout>
+                </StackLayout>
+            </StackLayout>
+
+            <!-- Notifications récentes -->
+            <StackLayout class="section" *ngIf="!isLoading">
+                <GridLayout columns="auto, *, auto" class="section-header">
+                    <Label col="0" text="&#xf0f3;" class="fas section-icon"></Label>
+                    <Label col="1" text="Notifications récentes" class="section-title"></Label>
+                    <Button col="2" text="Voir tout >" class="btn-link" (tap)="onNotificationTap()"></Button>
+                </GridLayout>
+
+                <StackLayout class="notif-list">
+                    <StackLayout *ngIf="notifications.length === 0" class="empty-state-small">
+                        <Label text="&#xf0f3;" class="fas empty-icon-small"></Label>
+                        <Label text="Aucune notification" class="empty-text-small"></Label>
+                    </StackLayout>
+                    
+                    <GridLayout *ngFor="let notif of recentNotifications" 
+                                columns="auto, *" class="notif-item" [class.unread]="!notif.read">
+                        <Label col="0" [text]="getNotifStyle(notif.type).label" 
+                               [style.backgroundColor]="getNotifStyle(notif.type).bg" 
+                               [style.color]="getNotifStyle(notif.type).color" class="notif-type"></Label>
+                        <StackLayout col="1" class="notif-content">
+                            <Label [text]="notif.message" textWrap="true" class="notif-msg"></Label>
+                            <Label [text]="notif.createdAt | timeAgo" class="notif-time"></Label>
+                        </StackLayout>
+                    </GridLayout>
+                </StackLayout>
+            </StackLayout>
+            
+            <!-- Refresh Button -->
+            <Button *ngIf="!isLoading" text="&#xf2f1; Rafraîchir" class="btn-refresh" (tap)="onRefresh()"></Button>
+        </StackLayout>
+    </StackLayout>
+</ScrollView>

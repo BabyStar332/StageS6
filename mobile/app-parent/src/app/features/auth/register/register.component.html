@@ -1,0 +1,65 @@
+<GridLayout class="login-page">
+    <AbsoluteLayout class="bg-decoration">
+        <StackLayout class="circle circle-1" left="-50" top="-50"></StackLayout>
+        <StackLayout class="circle circle-2" left="200" top="600"></StackLayout>
+    </AbsoluteLayout>
+
+    <ScrollView>
+        <StackLayout class="login-container">
+            <GridLayout columns="auto, *" class="header-nav" (tap)="goBack()">
+                <Label col="0" text="&#xf060;" class="fas back-icon"></Label>
+                <Label col="1" text="Retour" class="back-text"></Label>
+            </GridLayout>
+
+            <StackLayout class="logo-area">
+                <Label text="Inscription" class="app-title"></Label>
+                <Label text="Rejoignez la communauté Family Tracker" class="app-subtitle"></Label>
+            </StackLayout>
+
+            <StackLayout class="form-card">
+                <GridLayout columns="*, *" class="input-row">
+                    <StackLayout col="0" class="input-field mr-10">
+                        <Label text="Prénom" class="input-label"></Label>
+                        <TextField [(ngModel)]="userData.firstName" hint="Prénom" class="input"></TextField>
+                    </StackLayout>
+                    <StackLayout col="1" class="input-field ml-10">
+                        <Label text="Nom" class="input-label"></Label>
+                        <TextField [(ngModel)]="userData.lastName" hint="Nom" class="input"></TextField>
+                    </StackLayout>
+                </GridLayout>
+
+                <StackLayout class="input-field">
+                    <Label text="Email" class="input-label"></Label>
+                    <TextField [(ngModel)]="userData.email" hint="email@exemple.com" 
+                               keyboardType="email" autocorrect="false" autocapitalizationType="none" class="input"></TextField>
+                </StackLayout>
+
+                <StackLayout class="input-field">
+                    <Label text="Nom d'utilisateur" class="input-label"></Label>
+                    <TextField [(ngModel)]="userData.username" hint="username" 
+                               autocorrect="false" autocapitalizationType="none" class="input"></TextField>
+                </StackLayout>
+
+                <StackLayout class="input-field">
+                    <Label text="Mot de passe" class="input-label"></Label>
+                    <TextField [(ngModel)]="userData.password" hint="••••••••" secure="true" class="input"></TextField>
+                </StackLayout>
+
+                <StackLayout class="input-field">
+                    <Label text="NNI" class="input-label"></Label>
+                    <TextField [(ngModel)]="userData.nni" hint="10 chiffres" keyboardType="number" class="input"></TextField>
+                </StackLayout>
+
+                <Label *ngIf="errorMessage" [text]="errorMessage" class="error-label"></Label>
+
+                <Button text="Créer mon compte" class="btn-primary" (tap)="onRegister()" [isEnabled]="!isLoading"></Button>
+                
+                <ActivityIndicator [busy]="isLoading" class="loader"></ActivityIndicator>
+
+                <StackLayout class="footer-links" (tap)="goBack()">
+                    <Label text="Vous avez déjà un compte ? Se connecter" class="link-text highlight"></Label>
+                </StackLayout>
+            </StackLayout>
+        </StackLayout>
+    </ScrollView>
+</GridLayout>

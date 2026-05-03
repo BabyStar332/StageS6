@@ -1,0 +1,24 @@
+.title {
+  font-size: 24;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.status {
+  font-size: 16;
+  color: #3498db;
+  margin: 10;
+}
+
+.info {
+  font-size: 14;
+  color: #7f8c8d;
+  margin: 10;
+}
+
+.btn-danger {
+  background-color: #e74c3c;
+  color: white;
+  border-radius: 5;
+  padding: 12;
+}

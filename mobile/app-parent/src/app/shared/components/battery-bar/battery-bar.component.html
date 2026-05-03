@@ -1,0 +1,9 @@
+<StackLayout [class]="'battery-container ' + size">
+    <GridLayout columns="*, auto" class="battery-outline">
+        <StackLayout col="0" class="battery-level-bg">
+            <StackLayout [style.width]="width" [style.backgroundColor]="color" class="battery-fill"></StackLayout>
+        </StackLayout>
+        <StackLayout col="1" class="battery-tip"></StackLayout>
+    </GridLayout>
+    <Label [text]="level + '%'" [style.color]="color" class="battery-text"></Label>
+</StackLayout>

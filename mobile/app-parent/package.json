@@ -1,0 +1,38 @@
+{
+  "name": "familytrackermobile",
+  "version": "1.0.0",
+  "main": "src/main.ts",
+  "private": true,
+  "dependencies": {
+    "@angular/animations": "~17.0.0",
+    "@angular/common": "~17.0.0",
+    "@angular/compiler": "~17.0.0",
+    "@angular/core": "~17.0.0",
+    "@angular/forms": "~17.0.0",
+    "@angular/platform-browser": "~17.0.0",
+    "@angular/platform-browser-dynamic": "~17.0.0",
+    "@angular/router": "~17.0.0",
+    "@nativescript/angular": "~17.0.0",
+    "@nativescript/core": "~8.6.0",
+    "@nativescript/theme": "~3.0.2",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "zone.js": "~0.14.0"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "~17.0.0",
+    "@angular/compiler-cli": "~17.0.0",
+    "@ngtools/webpack": "~17.0.0",
+    "@nativescript/android": "8.6.2",
+    "@nativescript/ios": "8.6.2",
+    "@nativescript/types": "~8.6.0",
+    "@nativescript/webpack": "~5.0.0",
+    "typescript": "~5.2.0",
+    "webpack": "^5.0.0"
+  },
+  "scripts": {
+    "android": "node update-ip.js && ns run android --legacy-peer-deps",
+    "ios": "ns run ios --legacy-peer-deps",
+    "clean": "ns clean"
+  }
+}

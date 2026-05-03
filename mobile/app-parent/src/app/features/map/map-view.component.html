@@ -1,0 +1,29 @@
+<GridLayout rows="auto, *">
+    <GridLayout row="0" columns="auto, *" class="header">
+        <Button col="0" text="&#xf060;" class="fas btn-back" (tap)="onBack()"></Button>
+        <Label col="1" text="Carte en temps réel" class="title"></Label>
+    </GridLayout>
+
+    <GridLayout row="1" class="map-container">
+        <!-- Placeholder for actual Map plugin -->
+        <Image src="https://api.mapbox.com/styles/v1/mapbox/dark-v11/static/2.35,48.85,12/600x600?access_token=DUMMY" stretch="aspectFill" class="map-placeholder"></Image>
+        
+        <StackLayout verticalAlignment="bottom" class="map-overlay">
+            <Label text="Mode Mobile : Les cartes nécessitent @nativescript/google-maps" class="map-hint"></Label>
+            
+            <ScrollView orientation="horizontal" class="device-carousel">
+                <StackLayout orientation="horizontal">
+                    <StackLayout *ngFor="let device of (devices$ | async)" class="carousel-item">
+                        <GridLayout columns="auto, *" rows="auto, auto">
+                            <StackLayout col="0" row="0" rowSpan="2" class="item-icon">
+                                <Label text="&#xf3cd;" class="fas"></Label>
+                            </StackLayout>
+                            <Label col="1" row="0" [text]="device.name" class="item-name"></Label>
+                            <Label col="1" row="1" [text]="device.online ? 'Connecté' : 'Hors ligne'" [class]="device.online ? 'item-status online' : 'item-status offline'"></Label>
+                        </GridLayout>
+                    </StackLayout>
+                </StackLayout>
+            </ScrollView>
+        </StackLayout>
+    </GridLayout>
+</GridLayout>

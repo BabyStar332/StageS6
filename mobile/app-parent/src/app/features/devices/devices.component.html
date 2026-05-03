@@ -1,0 +1,56 @@
+<GridLayout rows="auto, *">
+    <GridLayout row="0" columns="auto, *" class="header">
+        <Button col="0" text="&#xf060;" class="fas btn-back" (tap)="onBack()"></Button>
+        <Label col="1" text="Mes Appareils" class="title" textAlignment="center"></Label>
+        <!-- Bouton d'ajout supprimé - Ajout automatique via app-child -->
+    </GridLayout>
+
+    <ScrollView row="1" class="page-container">
+        <StackLayout class="content">
+            <!-- Loading indicator -->
+            <ActivityIndicator *ngIf="isLoading" busy="true" class="loading-indicator"></ActivityIndicator>
+            
+            <!-- Error message -->
+            <Label *ngIf="errorMessage" [text]="errorMessage" class="error-message" textWrap="true"></Label>
+            
+            <!-- Message d'information quand aucun appareil -->
+            <StackLayout *ngIf="!isLoading && devices.length === 0" class="info-message">
+                <Label text="&#xf0a0;" class="fas info-icon"></Label>
+                <Label text="Aucun appareil pour le moment" class="info-title"></Label>
+                <Label text="Les appareils s'ajouteront automatiquement" class="info-text"></Label>
+                <Label text="lorsqu'un enfant installera l'application" class="info-text"></Label>
+                <Label text="de suivi sur son téléphone." class="info-text"></Label>
+                <Label text="" class="info-spacer"></Label>
+                <Label text="🔐 Sécurisé et automatique" class="info-note"></Label>
+            </StackLayout>
+            
+            <!-- Devices list -->
+            <GridLayout *ngFor="let device of devices" 
+                        columns="auto, *, auto" 
+                        class="device-item" 
+                        [class.disabled]="!isDeviceClickable(device)"
+                        (tap)="isDeviceClickable(device) ? onDeviceTap(device.id) : null">
+                
+                <StackLayout col="0" class="device-icon-box" [class.offline]="!device.online">
+                    <Label text="&#xf3cd;" class="fas"></Label>
+                </StackLayout>
+
+                <StackLayout col="1" class="device-info">
+                    <Label [text]="device.name" class="device-name"></Label>
+                    <Label [text]="device.deviceModel || 'Modèle inconnu'" class="device-model"></Label>
+                    <app-battery-bar [level]="device.batteryLevel" size="sm"></app-battery-bar>
+                    <Label [text]="'📱 Dernière connexion: ' + getLastConnectionText(device)" class="last-connection"></Label>
+                </StackLayout>
+
+                <StackLayout col="2" verticalAlignment="middle" horizontalAlignment="right">
+                    <Label [text]="device.online ? 'EN LIGNE' : 'HORS LIGNE'" 
+                           [class]="device.online ? 'status-pill online' : 'status-pill offline'"></Label>
+                    <app-gps-signal-icon [signal]="device.gpsSignal"></app-gps-signal-icon>
+                </StackLayout>
+            </GridLayout>
+            
+            <!-- Refresh button (visible seulement quand il y a des appareils) -->
+            <Button *ngIf="!isLoading && devices.length > 0" text="&#xf2f1; Rafraîchir" class="btn-refresh" (tap)="onRefresh()"></Button>
+        </StackLayout>
+    </ScrollView>
+</GridLayout>

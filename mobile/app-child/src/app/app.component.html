@@ -1,0 +1,19 @@
+<StackLayout>
+  <Label text="Family Tracker" class="title" textAlignment="center" marginTop="50"></Label>
+  
+  <StackLayout *ngIf="!isRunning; else runningView" marginTop="50">
+    <Label text="Démarrage en cours..." textAlignment="center" class="status"></Label>
+    <Label [text]="statusMessage" textAlignment="center" class="status"></Label>
+    <ActivityIndicator busy="true" marginTop="20" width="50" height="50"></ActivityIndicator>
+  </StackLayout>
+
+  <ng-template #runningView>
+    <StackLayout>
+      <Label text="📍 Suivi GPS actif" class="title" textAlignment="center" marginTop="20"></Label>
+      <Image src="res://ic_location" width="80" height="80" marginTop="20"></Image>
+      <Label [text]="statusMessage" textAlignment="center" class="status" marginTop="20"></Label>
+      <Label text="L'application envoie votre position" textAlignment="center" class="info" marginTop="20"></Label>
+      <Button text="Déconnecter" (tap)="onLogout()" class="btn btn-danger" marginTop="40"></Button>
+    </StackLayout>
+  </ng-template>
+</StackLayout>

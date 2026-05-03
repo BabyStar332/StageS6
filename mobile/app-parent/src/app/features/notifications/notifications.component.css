@@ -1,0 +1,109 @@
+.page-container {
+    background-color: #08081a;
+}
+
+.header {
+    padding: 15 10;
+    background-color: #0f0f2e;
+    border-bottom-width: 1;
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn-back {
+    background-color: transparent;
+    color: white;
+    font-size: 18;
+    border-width: 0;
+}
+
+.title {
+    color: white;
+    font-size: 18;
+    font-weight: bold;
+    text-align: center;
+}
+
+.btn-action {
+    background-color: transparent;
+    color: #3b82f6;
+    font-size: 14;
+    border-width: 0;
+}
+
+.content {
+    padding: 16;
+}
+
+.notif-item {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-width: 1;
+    border-color: rgba(255, 255, 255, 0.05);
+    border-radius: 12;
+    padding: 15;
+    margin-bottom: 10;
+}
+
+.notif-item.unread {
+    background-color: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.09);
+}
+
+.notif-type {
+    font-size: 8;
+    font-weight: bold;
+    padding: 2 6;
+    border-radius: 4;
+    margin-right: 12;
+    vertical-align: top;
+}
+
+.notif-content {
+    margin-right: 10;
+}
+
+.notif-msg {
+    color: #64748b;
+    font-size: 13;
+    line-height: 1.4;
+}
+
+.unread .notif-msg {
+    color: #cbd5e1;
+}
+
+.notif-time {
+    color: #475569;
+    font-size: 11;
+    margin-top: 6;
+}
+
+.unread-dot {
+    width: 8;
+    height: 8;
+    background-color: #3b82f6;
+    border-radius: 4;
+    margin-bottom: 10;
+}
+
+.btn-delete {
+    background-color: transparent;
+    color: #475569;
+    font-size: 14;
+    border-width: 0;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 100 20;
+}
+
+.empty-icon {
+    font-size: 50;
+    color: #1e293b;
+    margin-bottom: 20;
+}
+
+.empty-text {
+    color: #475569;
+    font-size: 16;
+}

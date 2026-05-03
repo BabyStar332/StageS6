@@ -1,0 +1,77 @@
+.page-container {
+    background-color: #08081a;
+}
+
+.header {
+    padding: 15 10;
+    background-color: #0f0f2e;
+}
+
+.btn-back, .btn-add {
+    background-color: transparent;
+    color: white;
+    font-size: 18;
+}
+
+.title {
+    color: white;
+    font-size: 18;
+    font-weight: bold;
+    text-align: center;
+}
+
+.content {
+    padding: 16;
+}
+
+.device-item {
+    background-color: rgba(255, 255, 255, 0.04);
+    border-width: 1;
+    border-color: rgba(255, 255, 255, 0.06);
+    border-radius: 12;
+    padding: 15;
+    margin-bottom: 10;
+}
+
+.device-icon-box {
+    width: 40;
+    height: 40;
+    background-color: rgba(255, 255, 255, 0.07);
+    border-radius: 10;
+    text-align: center;
+    vertical-align: middle;
+    color: #94a3b8;
+    margin-right: 15;
+}
+
+.device-name {
+    color: white;
+    font-size: 16;
+    font-weight: bold;
+    margin-bottom: 2;
+}
+
+.device-model {
+    color: #64748b;
+    font-size: 12;
+    margin-bottom: 6;
+}
+
+.status-pill {
+    font-size: 9;
+    font-weight: bold;
+    padding: 2 8;
+    border-radius: 10;
+    text-align: center;
+    margin-bottom: 6;
+}
+
+.online {
+    background-color: rgba(34, 197, 148, 0.15);
+    color: #4ade80;
+}
+
+.offline {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+}

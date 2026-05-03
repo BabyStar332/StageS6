@@ -1,0 +1,22 @@
+@import '@nativescript/theme/css/core.css';
+@import '@nativescript/theme/css/blue.css';
+
+/* Global styles */
+.fas {
+    font-family: 'fa-solid-900';
+    font-weight: 900;
+}
+
+.fab {
+    font-family: 'fa-brands-400';
+    font-weight: 400;
+}
+
+.far {
+    font-family: 'fa-regular-400';
+    font-weight: 400;
+}
+
+Page {
+    background-color: #08081a;
+}

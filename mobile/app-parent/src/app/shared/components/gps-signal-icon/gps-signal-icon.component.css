@@ -1,0 +1,14 @@
+.bar {
+    width: 3;
+    margin-right: 1.5;
+    border-radius: 1;
+    vertical-align: bottom;
+}
+
+.active {
+    opacity: 1;
+}
+
+.bar:not(.active) {
+    opacity: 0.3;
+}

@@ -1,0 +1,142 @@
+.login-page {
+    background-color: #08081a;
+}
+
+.bg-decoration {
+    width: 100%;
+    height: 100%;
+}
+
+.circle {
+    width: 300;
+    height: 300;
+    border-radius: 150;
+}
+
+.circle-1 {
+    background: linear-gradient(to right, #3b82f6, #8b5cf6);
+    opacity: 0.15;
+}
+
+.circle-2 {
+    background: linear-gradient(to right, #ec4899, #8b5cf6);
+    opacity: 0.1;
+}
+
+.login-container {
+    padding: 30 20;
+}
+
+.logo-area {
+    margin-bottom: 40;
+    text-align: center;
+}
+
+.logo-icon {
+    font-size: 60;
+    color: #3b82f6;
+    margin-bottom: 15;
+}
+
+.app-title {
+    font-size: 32;
+    font-weight: bold;
+    color: white;
+}
+
+.app-subtitle {
+    font-size: 14;
+    color: #94a3b8;
+    margin-top: 5;
+}
+
+.form-card {
+    background-color: rgba(30, 41, 59, 0.7);
+    border-radius: 24;
+    padding: 30;
+    border-width: 1;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.form-title {
+    font-size: 24;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 25;
+}
+
+.input-field {
+    margin-bottom: 20;
+}
+
+.input-label {
+    font-size: 12;
+    color: #94a3b8;
+    margin-bottom: 8;
+    text-transform: uppercase;
+}
+
+.input {
+    background-color: rgba(15, 23, 42, 0.5);
+    border-radius: 12;
+    color: white;
+    padding: 12 15;
+    placeholder-color: #475569;
+    border-width: 1;
+    border-color: rgba(255, 255, 255, 0.05);
+}
+
+.btn-primary {
+    background: linear-gradient(to right, #3b82f6, #2563eb);
+    color: white;
+    border-radius: 12;
+    height: 54;
+    font-weight: bold;
+    font-size: 16;
+    margin-top: 10;
+    elevation: 4;
+}
+
+.error-label {
+    color: #f87171;
+    font-size: 13;
+    margin-bottom: 15;
+    text-align: center;
+}
+
+.loader {
+    margin-top: 15;
+    color: #3b82f6;
+}
+
+.footer-links {
+    margin-top: 30;
+    text-align: center;
+}
+
+.link-text {
+    font-size: 14;
+    color: #94a3b8;
+    margin: 5 0;
+}
+
+.highlight {
+    color: #3b82f6;
+    font-weight: bold;
+}
+
+.divider {
+    margin: 20 0;
+}
+
+.line {
+    height: 1;
+    background-color: rgba(255, 255, 255, 0.1);
+    vertical-align: middle;
+}
+
+.or-text {
+    font-size: 10;
+    color: #475569;
+    margin: 0 10;
+}

@@ -1,0 +1,53 @@
+<GridLayout rows="auto, *">
+    <GridLayout row="0" columns="auto, *, auto" class="header">
+        <Button col="0" text="&#xf060;" class="fas btn-back" (tap)="onBack()"></Button>
+        <Label col="1" text="Mon Profil" class="title"></Label>
+        <Button col="2" text="&#xf304;" class="fas btn-edit" (tap)="onEditProfile()"></Button>
+    </GridLayout>
+
+    <ScrollView row="1" class="page-container" *ngIf="user$ | async as user">
+        <StackLayout class="content">
+            <!-- Avatar Section -->
+            <StackLayout class="profile-header">
+                <StackLayout class="avatar-large">
+                    <Label [text]="user.firstName.charAt(0) + user.lastName.charAt(0)" class="avatar-text"></Label>
+                </StackLayout>
+                <Label [text]="user.firstName + ' ' + user.lastName" class="user-full-name"></Label>
+                <Label [text]="user.email" class="user-email"></Label>
+            </StackLayout>
+
+            <!-- Settings Sections -->
+            <StackLayout class="settings-group">
+                <Label text="Informations" class="group-title"></Label>
+                <GridLayout columns="auto, *, auto" class="setting-item">
+                    <Label col="0" text="&#xf007;" class="fas item-icon"></Label>
+                    <Label col="1" [text]="user.username" class="item-text"></Label>
+                    <Label col="2" text="Nom d'utilisateur" class="item-sub"></Label>
+                </GridLayout>
+                <GridLayout columns="auto, *, auto" class="setting-item">
+                    <Label col="0" text="&#xf2bb;" class="fas item-icon"></Label>
+                    <Label col="1" [text]="user.nni || 'Non renseigné'" class="item-text"></Label>
+                    <Label col="2" text="NNI" class="item-sub"></Label>
+                </GridLayout>
+            </StackLayout>
+
+            <StackLayout class="settings-group">
+                <Label text="Compte" class="group-title"></Label>
+                <GridLayout columns="auto, *, auto" class="setting-item">
+                    <Label col="0" text="&#xf023;" class="fas item-icon"></Label>
+                    <Label col="1" text="Changer le mot de passe" class="item-text"></Label>
+                    <Label col="2" text="&#xf054;" class="fas item-arrow"></Label>
+                </GridLayout>
+                <GridLayout columns="auto, *, auto" class="setting-item">
+                    <Label col="0" text="&#xf0f3;" class="fas item-icon"></Label>
+                    <Label col="1" text="Paramètres de notification" class="item-text"></Label>
+                    <Label col="2" text="&#xf054;" class="fas item-arrow"></Label>
+                </GridLayout>
+            </StackLayout>
+
+            <Button text="Se déconnecter" class="btn-logout" (tap)="onLogout()"></Button>
+            
+            <Label text="Version 1.0.0 (NativeScript)" class="app-version"></Label>
+        </StackLayout>
+    </ScrollView>
+</GridLayout>
